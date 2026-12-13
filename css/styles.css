@@ -2289,15 +2289,19 @@ section[data-theme="swiss-daylight"] .lede {
 /* ------------------------------------------------------------------
    14b. Architectural motion & desktop craft
    ------------------------------------------------------------------ */
-/* Line-mask reveals (NOT generic fade-up) — major headlines & editorial blocks. */
-.reveal-mask,
-[data-reveal] {
+/* Line-mask reveals (progressive enhancement: ONLY hidden once JS arms observer,
+   so a slow/failed script can NEVER leave the page black!). */
+html.js-reveal .reveal-mask:not(.is-in),
+html.js-reveal [data-reveal]:not(.is-in) {
   clip-path: inset(0 0 100% 0);
   transform: translateY(18px);
   opacity: 0;
-  transition: clip-path 720ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 720ms cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 720ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-mask,
+[data-reveal] {
+  transition: clip-path 680ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 680ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 680ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .reveal-mask.is-in,
 [data-reveal].is-in {
@@ -2358,14 +2362,8 @@ section[data-theme="swiss-daylight"] .lede {
   z-index: 1;
 }
 
-/* Offscreen chapters skip layout/paint work entirely (near-zero initial cost). */
-#0\\.2,
-#0\\.3,
-#0\\.4,
-#0\\.5 {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 800px;
-}
+/* Viewport-gated 3D & topology rAF pause handles offscreen performance without
+   content-visibility scroll-height quirks on mobile browsers. */
 
 /* ------------------------------------------------------------------
    15. Responsive

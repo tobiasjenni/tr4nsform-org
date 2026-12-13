@@ -6,11 +6,11 @@
  * personal mechanics + configurator, the CMD+K palette and audio.
  */
 
-import CONFIG from "./config.js";
-import Audio from "./audio.js";
-import { CHAPTERS, LAYERS, PATHS, MANUALS, SYSTEMS, SYSTEM_GROUPS, FLAGSHIP_SYSTEM_IDS, FAQ_ITEMS, CONFIGURATOR } from "./data.js";
-import { initMachine } from "./machine3d.js";
-import { initTopology } from "./topology.js";
+import CONFIG from "./config.js?v=2.2";
+import Audio from "./audio.js?v=2.2";
+import { CHAPTERS, LAYERS, PATHS, MANUALS, SYSTEMS, SYSTEM_GROUPS, FLAGSHIP_SYSTEM_IDS, FAQ_ITEMS, CONFIGURATOR } from "./data.js?v=2.2";
+import { initMachine } from "./machine3d.js?v=2.2";
+import { initTopology } from "./topology.js?v=2.2";
 
 const q = (sel, root) => (root || document).querySelector(sel);
 const qa = (sel, root) => Array.from((root || document).querySelectorAll(sel));
@@ -124,27 +124,29 @@ function updateScrollProgress() {
   if (bar) bar.style.transform = "scaleX(" + progressCurrent.toFixed(4) + ")";
 }
 
-// Architectural line-mask reveals (reveal-mask + legacy data-reveal).
+// Architectural line-mask reveals (progressive enhancement — never hides above-the-fold).
 function initReveals() {
   const els = qa(".reveal-mask, [data-reveal]");
   if (!els.length) return;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduce || !("IntersectionObserver" in window)) {
-    els.forEach((el) => el.classList.add("is-in"));
-    return;
-  }
   const reveal = (el) => {
     if (!el.classList.contains("is-in")) el.classList.add("is-in");
   };
-  // Reveal above-the-fold elements on the next frame so the initial hidden
-  // state paints first and the line-mask entrance animates cleanly in.
-  requestAnimationFrame(() => {
+  if (reduce || !("IntersectionObserver" in window)) {
+    els.forEach(reveal);
+    return;
+  }
+  const checkInView = () => {
     const vh = window.innerHeight;
     els.forEach((el) => {
+      if (el.classList.contains("is-in")) return;
       const r = el.getBoundingClientRect();
-      if (r.top < vh * 0.95 && r.bottom > 0) reveal(el);
+      if (r.top < vh * 1.02 && r.bottom > -40) reveal(el);
     });
-  });
+  };
+  // Mark already-visible elements BEFORE arming css hiding so above-the-fold never flashes black.
+  checkInView();
+  document.documentElement.classList.add("js-reveal");
   const io = new IntersectionObserver(
     (entries) => {
       entries.forEach((e) => {
@@ -154,11 +156,12 @@ function initReveals() {
         }
       });
     },
-    // threshold 0 — a fully clip-path-masked element reports ratio 0, so a
-    // non-zero threshold would never fire for the hero on load.
-    { rootMargin: "0px 0px -8% 0px", threshold: 0 }
+    { rootMargin: "0px 0px -4% 0px", threshold: 0 }
   );
-  els.forEach((el) => io.observe(el));
+  els.forEach((el) => {
+    if (!el.classList.contains("is-in")) io.observe(el);
+  });
+  window.addEventListener("scroll", checkInView, { passive: true });
 }
 
 // GPU scroll parallax on editorial photography (desktop only).

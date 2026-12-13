@@ -11,7 +11,7 @@
  * ZERO blank hero — never throws.
  */
 
-import Audio from "./audio.js";
+import Audio from "./audio.js?v=2.2";
 
 const PLATE_W = 4.4;
 const PLATE_D = 3.05;

@@ -6,8 +6,8 @@
  * installer simulation, and a multi-model cost-routing calculator.
  */
 
-import Audio from "./audio.js";
-import { TOPOLOGY_NODES, TOPOLOGY_CONNECTIONS, MANUALS } from "./data.js";
+import Audio from "./audio.js?v=2.2";
+import { TOPOLOGY_NODES, TOPOLOGY_CONNECTIONS, MANUALS } from "./data.js?v=2.2";
 
 const VB_W = 1020;
 const VB_H = 640;
