@@ -59,6 +59,7 @@ export const LAYERS = [
   {
     id: "manuals",
     index: "01",
+    short: "Manuals",
     title: "DIY AI Manuals",
     subtitle: "Feed-ready blueprint manuals",
     accent: "#7FE3FF",
@@ -77,6 +78,7 @@ export const LAYERS = [
   {
     id: "vps",
     index: "02",
+    short: "VPS",
     title: "Always-On VPS",
     subtitle: "Hardened 24/7 sovereign servers",
     accent: "#00C48C",
@@ -95,6 +97,7 @@ export const LAYERS = [
   {
     id: "platforms",
     index: "03",
+    short: "Platforms",
     title: "Industry Platforms",
     subtitle: "Live digital products across industries",
     accent: "#56CCF2",
@@ -113,6 +116,7 @@ export const LAYERS = [
   {
     id: "rails",
     index: "04",
+    short: "Swiss Rails",
     title: "Swiss Banking Rails",
     subtitle: "Regulated Swiss financial infrastructure",
     accent: "#F0C060",
@@ -131,6 +135,7 @@ export const LAYERS = [
   {
     id: "human",
     index: "05",
+    short: "Personal",
     title: "Human Mechanics",
     subtitle: "Precision systems for principals",
     accent: "#C0C6D0",
@@ -475,6 +480,10 @@ export const SYSTEM_GROUPS = [
   { id: "luxury-clubs", label: "Luxury & Clubs" },
   { id: "personal-leadership", label: "Personal & Leadership" },
 ];
+
+// One flagship system per discipline — shown on mobile when the ledger is
+// filtered to "All", before the visitor taps "Show all 15 systems".
+export const FLAGSHIP_SYSTEM_IDS = ["friend-os", "swiss-fiat", "xauusd", "syndicate", "rave-mechanics"];
 
 export const SYSTEMS = [
   {

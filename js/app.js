@@ -8,7 +8,7 @@
 
 import CONFIG from "./config.js";
 import Audio from "./audio.js";
-import { CHAPTERS, LAYERS, PATHS, MANUALS, SYSTEMS, SYSTEM_GROUPS, FAQ_ITEMS, CONFIGURATOR } from "./data.js";
+import { CHAPTERS, LAYERS, PATHS, MANUALS, SYSTEMS, SYSTEM_GROUPS, FLAGSHIP_SYSTEM_IDS, FAQ_ITEMS, CONFIGURATOR } from "./data.js";
 import { initMachine } from "./machine3d.js";
 import { initTopology } from "./topology.js";
 
@@ -17,6 +17,12 @@ const qa = (sel, root) => Array.from((root || document).querySelectorAll(sel));
 
 function clamp(v, a, b) {
   return Math.max(a, Math.min(b, v));
+}
+function isMobile() {
+  return window.matchMedia("(max-width: 820px)").matches;
+}
+function isFinePointer() {
+  return window.matchMedia("(pointer: fine)").matches;
 }
 function escapeHtml(s) {
   return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -33,6 +39,9 @@ let activeChapter = "0.1";
 const leaderLines = [];
 const cfg = { path: null, modules: [], size: null, timeline: null, step: 0 };
 let ledgerFilter = "all";
+let ledgerShowAll = false;
+let progressTarget = 0;
+let progressCurrent = 0;
 
 // ------------------------------------------------------------------
 // Smooth scroll helper
@@ -94,6 +103,7 @@ function onScroll() {
   const p = max > 0 ? clamp(window.scrollY / max, 0, 1) : 0;
   const fill = q("#scroll-rail-fill");
   if (fill) fill.style.height = (p * 100).toFixed(2) + "%";
+  progressTarget = p;
 
   // machine scroll lift
   if (machine) {
@@ -104,6 +114,78 @@ function onScroll() {
     }
   }
   updateLeaders();
+}
+
+// Top-bar scroll progress hairline (rAF-eased scaleX).
+function updateScrollProgress() {
+  progressCurrent += (progressTarget - progressCurrent) * 0.12;
+  if (Math.abs(progressTarget - progressCurrent) < 0.0005) progressCurrent = progressTarget;
+  const bar = q("#topbar-progress-fill");
+  if (bar) bar.style.transform = "scaleX(" + progressCurrent.toFixed(4) + ")";
+}
+
+// Architectural line-mask reveals (reveal-mask + legacy data-reveal).
+function initReveals() {
+  const els = qa(".reveal-mask, [data-reveal]");
+  if (!els.length) return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !("IntersectionObserver" in window)) {
+    els.forEach((el) => el.classList.add("is-in"));
+    return;
+  }
+  const reveal = (el) => {
+    if (!el.classList.contains("is-in")) el.classList.add("is-in");
+  };
+  // Reveal above-the-fold elements on the next frame so the initial hidden
+  // state paints first and the line-mask entrance animates cleanly in.
+  requestAnimationFrame(() => {
+    const vh = window.innerHeight;
+    els.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < vh * 0.95 && r.bottom > 0) reveal(el);
+    });
+  });
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          reveal(e.target);
+          io.unobserve(e.target);
+        }
+      });
+    },
+    // threshold 0 — a fully clip-path-masked element reports ratio 0, so a
+    // non-zero threshold would never fire for the hero on load.
+    { rootMargin: "0px 0px -8% 0px", threshold: 0 }
+  );
+  els.forEach((el) => io.observe(el));
+}
+
+// GPU scroll parallax on editorial photography (desktop only).
+function updateParallax() {
+  if (!isFinePointer() || window.innerWidth < 1024) return;
+  qa("[data-parallax]").forEach((img) => {
+    const frame = img.closest(".monolith, .swiss-visual");
+    if (!frame) return;
+    const fr = frame.getBoundingClientRect();
+    const vh = window.innerHeight;
+    if (fr.bottom < 0 || fr.top > vh) return;
+    const p = clamp((fr.top + fr.height / 2 - vh / 2) / vh, -0.5, 0.5);
+    const y = -p * 48; // -24px .. +24px
+    img.style.transform = "translate3d(0," + y.toFixed(2) + "px,0) scale(1.14)";
+  });
+}
+
+// Cursor-illuminated blueprint grid (chapter /0.3, carbon-os).
+function initBlueprintCursor() {
+  const sec = document.getElementById("0.3");
+  if (!sec || !isFinePointer()) return;
+  sec.classList.add("has-pointer");
+  sec.addEventListener("pointermove", (e) => {
+    const r = sec.getBoundingClientRect();
+    sec.style.setProperty("--mx", (e.clientX - r.left).toFixed(1) + "px");
+    sec.style.setProperty("--my", (e.clientY - r.top).toFixed(1) + "px");
+  });
 }
 
 // ------------------------------------------------------------------
@@ -145,7 +227,10 @@ function renderCallouts() {
       `<button type="button" class="callout" data-layer="${i}"><span class="mono callout-num">${l.index}</span><span class="callout-title">${escapeHtml(l.title)}</span><span class="callout-sub">${escapeHtml(l.subtitle)}</span></button>`
   ).join("");
   qa(".callout", wrap).forEach((b) => {
-    b.addEventListener("click", () => machineFocusFn && machineFocusFn(parseInt(b.dataset.layer, 10)));
+    b.addEventListener("click", () => {
+      Audio.haptic("tap");
+      machineFocusFn && machineFocusFn(parseInt(b.dataset.layer, 10));
+    });
     b.addEventListener("mouseenter", () => Audio.detent());
   });
 }
@@ -154,10 +239,14 @@ function renderScrubber() {
   const wrap = q("#machine-scrub");
   if (!wrap) return;
   wrap.innerHTML = LAYERS.map(
-    (l, i) => `<button type="button" class="scrub-item" data-layer="${i}"><span class="mono">${l.index}</span></button>`
+    (l, i) => `<button type="button" class="scrub-item" data-layer="${i}"><span class="mono">${l.index}</span><span class="scrub-label">${escapeHtml(l.short)}</span></button>`
   ).join("");
   qa(".scrub-item", wrap).forEach((b) => {
-    b.addEventListener("click", () => machineFocusFn && machineFocusFn(parseInt(b.dataset.layer, 10)));
+    b.addEventListener("click", () => {
+      Audio.click();
+      Audio.haptic("tap");
+      machineFocusFn && machineFocusFn(parseInt(b.dataset.layer, 10));
+    });
   });
 }
 
@@ -194,16 +283,35 @@ function focusMachineLayer(index) {
   if (index < 0) {
     renderSpecSheet(-1);
     updateMachineActive(-1);
+    updateLeaderFocus(-1);
     return;
   }
   renderSpecSheet(index);
   updateMachineActive(index);
+  updateLeaderFocus(index);
   if (machine) machine.focus(index);
 }
 
 function updateMachineActive(index) {
   qa(".callout").forEach((b) => b.classList.toggle("is-active", parseInt(b.dataset.layer, 10) === index));
   qa(".scrub-item").forEach((b) => b.classList.toggle("is-active", parseInt(b.dataset.layer, 10) === index));
+}
+
+function updateLeaderFocus(index) {
+  leaderLines.forEach((line, i) => {
+    const active = i === index && index >= 0;
+    if (active && LAYERS[i]) {
+      line.style.stroke = LAYERS[i].accent;
+      line.style.strokeWidth = "2";
+      line.style.strokeDasharray = "none";
+      line.setAttribute("data-focus", "1");
+    } else {
+      line.style.stroke = "";
+      line.style.strokeWidth = "";
+      line.style.strokeDasharray = "";
+      line.removeAttribute("data-focus");
+    }
+  });
 }
 
 function updateExplodeButton() {
@@ -265,12 +373,17 @@ async function initMachineChapter() {
   renderSpecSheet(-1);
   buildLeaders();
 
+  // Yield a frame so the hero headline/CTA paints before the Three.js
+  // import + renderer + texture generation runs (non-blocking boot).
+  await new Promise((r) => requestAnimationFrame(r));
   machine = await initMachine(mount, {
     onFocus: (i) => {
       renderSpecSheet(i);
       updateMachineActive(i);
+      updateLeaderFocus(i);
     },
   });
+  window.TR4NSFORM_APP && (window.TR4NSFORM_APP.machine = machine);
   machineFocusFn = (i) => machine.focus(i);
   updateExplodeButton();
 
@@ -295,9 +408,11 @@ function renderLedgerFilters() {
   qa(".ledger-filter", wrap).forEach((b) => {
     b.addEventListener("click", () => {
       ledgerFilter = b.dataset.group;
+      ledgerShowAll = false;
       qa(".ledger-filter", wrap).forEach((x) => x.classList.toggle("is-active", x === b));
       renderLedger();
       Audio.click();
+      Audio.haptic("tap");
     });
   });
 }
@@ -305,8 +420,13 @@ function renderLedgerFilters() {
 function renderLedger() {
   const list = q("#ledger");
   if (!list) return;
-  const rows = SYSTEMS.filter((s) => ledgerFilter === "all" || s.group === ledgerFilter);
-  list.innerHTML = rows
+  const mobileCompact = isMobile() && ledgerFilter === "all" && !ledgerShowAll;
+  let rows = SYSTEMS.filter((s) => ledgerFilter === "all" || s.group === ledgerFilter);
+  if (mobileCompact) {
+    const flagship = new Set(FLAGSHIP_SYSTEM_IDS);
+    rows = rows.filter((s) => flagship.has(s.id));
+  }
+  let html = rows
     .map((s) => {
       const group = SYSTEM_GROUPS.find((g) => g.id === s.group);
       const stack = s.stack.map((t) => `<span class="ledger-chip mono">${escapeHtml(t)}</span>`).join("");
@@ -319,25 +439,38 @@ function renderLedger() {
           <span class="ledger-role">${escapeHtml(s.role)}</span>
           <span class="ledger-chev mono" aria-hidden="true">+</span>
         </button>
-        <div class="ledger-detail" hidden>
-          <p>${escapeHtml(s.detail)}</p>
-          <div class="ledger-stack">${stack}</div>
-          <div class="ledger-metrics">${metrics}</div>
-          <button type="button" class="btn btn-ghost btn-sm ledger-build" data-config-open data-config-path="enterprise">BUILD SIMILAR <span class="arrow">-&gt;</span></button>
+        <div class="ledger-detail">
+          <div class="ledger-detail-inner">
+            <p>${escapeHtml(s.detail)}</p>
+            <div class="ledger-stack">${stack}</div>
+            <div class="ledger-metrics">${metrics}</div>
+            <button type="button" class="btn btn-ghost btn-sm ledger-build" data-config-open data-config-path="enterprise">BUILD SIMILAR <span class="arrow">-&gt;</span></button>
+          </div>
         </div>
       </div>`;
     })
     .join("");
+  if (mobileCompact) {
+    const hiddenCount = SYSTEMS.length - FLAGSHIP_SYSTEM_IDS.length;
+    html += `<button type="button" class="ledger-show-all" id="ledger-show-all">Show all ${SYSTEMS.length} systems (+${hiddenCount})</button>`;
+  }
+  list.innerHTML = html;
   qa(".ledger-row", list).forEach((row) => {
     row.addEventListener("click", () => {
       const item = row.closest(".ledger-item");
       const detail = item.querySelector(".ledger-detail");
-      const open = detail.hidden;
-      detail.hidden = !open;
+      const open = !detail.classList.contains("is-open");
+      detail.classList.toggle("is-open", open);
       row.setAttribute("aria-expanded", String(open));
       row.querySelector(".ledger-chev").textContent = open ? "−" : "+";
       Audio.click();
+      Audio.haptic("tap");
     });
+  });
+  q("#ledger-show-all")?.addEventListener("click", () => {
+    ledgerShowAll = true;
+    Audio.haptic("snap");
+    renderLedger();
   });
 }
 
@@ -355,18 +488,19 @@ function renderFaq() {
         <span class="faq-text">${escapeHtml(f.q)}</span>
         <span class="faq-chev mono" aria-hidden="true">+</span>
       </button>
-      <div class="faq-a" hidden><p>${escapeHtml(f.a)}</p></div>
+      <div class="faq-a"><div class="faq-a-inner"><p>${escapeHtml(f.a)}</p></div></div>
     </div>`
   ).join("");
   qa(".faq-q", wrap).forEach((b) => {
     b.addEventListener("click", () => {
       const item = b.closest(".faq-item");
       const a = item.querySelector(".faq-a");
-      const open = a.hidden;
-      a.hidden = !open;
+      const open = !a.classList.contains("is-open");
+      a.classList.toggle("is-open", open);
       b.setAttribute("aria-expanded", String(open));
       b.querySelector(".faq-chev").textContent = open ? "−" : "+";
       Audio.click();
+      Audio.haptic("tap");
     });
   });
 }
@@ -393,6 +527,7 @@ function renderConfigPaths() {
       renderConfigPaths();
       renderConfigModules();
       Audio.click();
+      Audio.haptic("tap");
     });
   });
 }
@@ -412,6 +547,7 @@ function renderConfigModules() {
       cfg.modules = cfg.modules.includes(id) ? cfg.modules.filter((x) => x !== id) : [...cfg.modules, id];
       b.classList.toggle("is-selected");
       Audio.click();
+      Audio.haptic("tap");
     });
   });
 }
@@ -427,6 +563,7 @@ function renderConfigSizes() {
       cfg.size = b.dataset.size;
       qa(".config-chip", wrap).forEach((x) => x.classList.toggle("is-selected", x === b));
       Audio.click();
+      Audio.haptic("tap");
     });
   });
 }
@@ -442,6 +579,7 @@ function renderConfigTimelines() {
       cfg.timeline = b.dataset.timeline;
       qa(".config-chip", wrap).forEach((x) => x.classList.toggle("is-selected", x === b));
       Audio.click();
+      Audio.haptic("tap");
     });
   });
 }
@@ -478,6 +616,7 @@ function openConfigurator(preset) {
   modal.classList.add("is-open");
   modal.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
+  Audio.haptic("snap");
 }
 
 function closeConfigurator() {
@@ -547,6 +686,7 @@ function copyBrief() {
       const b = q("#brief-copy");
       if (b) b.querySelector("span").textContent = "Copied";
       setTimeout(() => b && (b.querySelector("span").textContent = "Copy Brief"), 1500);
+      Audio.haptic("success");
     });
   }
 }
@@ -559,6 +699,7 @@ function downloadBrief() {
   a.download = "tr4nsform-executive-brief.txt";
   a.click();
   URL.revokeObjectURL(a.href);
+  Audio.haptic("success");
 }
 
 // ------------------------------------------------------------------
@@ -690,6 +831,13 @@ function updateAudioButton(state) {
   if (s) s.textContent = state ? "AUDIO ON" : "AUDIO OFF";
   if (b) b.setAttribute("aria-pressed", String(state));
   if (b) b.classList.toggle("is-on", state);
+  const ds = q("#drawer-audio-state");
+  if (ds) ds.textContent = state ? "ON" : "OFF";
+  const db = q("#drawer-audio");
+  if (db) {
+    db.setAttribute("aria-pressed", String(state));
+    db.classList.toggle("is-on", state);
+  }
   return state;
 }
 
@@ -719,11 +867,17 @@ function initGlobalEvents() {
     }
     if (configClose) return closeConfigurator();
     if (configNext) {
-      if (cfg.step < 2) setConfigStep(cfg.step + 1);
+      if (cfg.step < 2) {
+        setConfigStep(cfg.step + 1);
+        Audio.haptic("tap");
+      }
       return;
     }
     if (configBack) {
-      if (cfg.step > 0) setConfigStep(cfg.step - 1);
+      if (cfg.step > 0) {
+        setConfigStep(cfg.step - 1);
+        Audio.haptic("tap");
+      }
       return;
     }
     if (drawerClose) return closeDrawer();
@@ -738,6 +892,7 @@ function initGlobalEvents() {
     }
     buildBrief();
     Audio.success();
+    Audio.haptic("success");
   });
   q("#brief-copy")?.addEventListener("click", copyBrief);
   q("#brief-download")?.addEventListener("click", downloadBrief);
@@ -746,6 +901,7 @@ function initGlobalEvents() {
   q("#open-palette-2")?.addEventListener("click", openPalette);
   q("#dock-enter")?.addEventListener("click", openPalette);
   q("#audio-toggle")?.addEventListener("click", () => updateAudioButton(Audio.toggle()));
+  q("#drawer-audio")?.addEventListener("click", () => updateAudioButton(Audio.toggle()));
   q("#palette-input")?.addEventListener("input", (e) => renderPalette(e.target.value));
   q("#palette-input")?.addEventListener("keydown", (e) => {
     if (e.key === "ArrowDown") {
@@ -805,10 +961,16 @@ async function init() {
   initGlobalEvents();
 
   topo = initTopology(document.getElementById("0.3"));
+  window.TR4NSFORM_APP && (window.TR4NSFORM_APP.topo = topo);
+
+  initReveals();
+  initBlueprintCursor();
 
   // start leaders loop (idle when no machine)
   (function leadersLoop() {
     updateLeaders();
+    updateScrollProgress();
+    updateParallax();
     requestAnimationFrame(leadersLoop);
   })();
 

@@ -17,7 +17,12 @@ const PLATE_W = 4.4;
 const PLATE_D = 3.05;
 const PLATE_T = 0.27;
 const OFFSETS = [2.8, 1.4, 0, -1.4, -2.8];
-const PACKET_COUNT = 40;
+const PACKET_COUNT = 32;
+
+// Fewer data-packets + lower res on mobile to keep 60fps on phones.
+function packetCount() {
+  return window.innerWidth <= 820 ? 16 : PACKET_COUNT;
+}
 
 function clamp(v, a, b) {
   return Math.max(a, Math.min(b, v));
@@ -268,10 +273,20 @@ function statusLeds(gg, w, h, color) {
 // ------------------------------------------------------------------
 // Shared controller state
 // ------------------------------------------------------------------
+function isCoarsePointer() {
+  try {
+    return window.matchMedia("(pointer: coarse)").matches || window.innerWidth <= 820;
+  } catch (e) {
+    return false;
+  }
+}
+
 function createState() {
   return {
     focus: -1,
     focusTarget: -1,
+    focusY: 0,
+    focusYTarget: 0,
     explode: 1,
     explodeTarget: 1,
     explodeVel: 0,
@@ -283,6 +298,7 @@ function createState() {
     radiusTarget: 11.2,
     lookX: -0.9,
     framed: false,
+    mode: null,
     scroll: 0,
     width: 0,
     height: 0,
@@ -291,7 +307,13 @@ function createState() {
     dragging: false,
     lastX: 0,
     lastY: 0,
+    startX: 0,
+    startY: 0,
     moved: 0,
+    gestureAxis: null, // null | 'orbit' | 'scroll'
+    coarse: false,
+    hovered: -1,
+    lastInteract: 0,
     clock: null,
   };
 }
@@ -347,7 +369,7 @@ function buildPlate(THREE, def, i) {
   const group = new THREE.Group();
   group.userData.index = i;
 
-  const texCanvas = drawLayerTexture(i, 1024, 720);
+  const texCanvas = drawLayerTexture(i, 512, 360);
   const tex = new THREE.CanvasTexture(texCanvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 8;
@@ -480,7 +502,7 @@ function buildThree(THREE, el, state, opts) {
   } catch (e) {
     return null;
   }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth <= 820 ? 1.25 : 1.5));
   renderer.setClearColor(0x000000, 0);
   el.appendChild(renderer.domElement);
 
@@ -490,11 +512,14 @@ function buildThree(THREE, el, state, opts) {
   const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
   camera.position.set(0, 0, state.radius);
 
-  // Environment (studio reflections for clean metal gleam)
-  const envTex = buildStudioEnv(renderer, THREE);
-  if (envTex) {
-    scene.environment = envTex;
-    if ("environmentIntensity" in scene) scene.environmentIntensity = 1.0;
+  // Environment (studio reflections for clean metal gleam) — desktop only.
+  // PMREM shader bake is expensive; mobile uses crisp key/rim lights instead.
+  if (window.innerWidth > 820) {
+    const envTex = buildStudioEnv(renderer, THREE);
+    if (envTex) {
+      scene.environment = envTex;
+      if ("environmentIntensity" in scene) scene.environmentIntensity = 1.0;
+    }
   }
 
   // Lights — bright overhead softbox + cool/warm rim.
@@ -548,7 +573,8 @@ function buildThree(THREE, el, state, opts) {
   });
 
   // Data packets
-  for (let i = 0; i < PACKET_COUNT; i++) {
+  const nPackets = packetCount();
+  for (let i = 0; i < nPackets; i++) {
     const dir = i % 2 === 0 ? 1 : -1;
     const p = new THREE.Mesh(
       new THREE.SphereGeometry(0.05, 8, 8),
@@ -569,25 +595,46 @@ function buildThree(THREE, el, state, opts) {
     const h = rect.height || 1;
     state.width = w;
     state.height = h;
+    state.coarse = isCoarsePointer();
+    dom.style.touchAction = state.coarse ? "pan-y" : "none";
     renderer.setSize(w, h);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    // Hero framing: on wide screens push the machine right-of-center and
-    // pull the camera back so all 5 layers sit clear of the left headline.
+    // Hero framing: desktop uses a 3-column grid (left copy | open center | right callouts),
+    // so place the machine cleanly in the open center window with air on both sides.
+    // On mobile the mount is a compact 280px box — pull camera back slightly so all 5 layers breathe.
+    const xl = w >= 1360;
     const wide = w >= 1024;
-    state.lookX = wide ? -1.05 : 0;
-    if (!state.framed) {
+    const mobile = w <= 820;
+    const mode = mobile ? "mobile" : xl ? "xl" : wide ? "wide" : "mid";
+    state.lookX = wide ? -0.35 : 0;
+    if (!state.framed || state.mode !== mode) {
       state.framed = true;
-      state.radius = state.radiusTarget = wide ? 13.4 : 15.8;
-      state.phi = state.phiTarget = wide ? 1.04 : 1.06;
-      state.theta = state.thetaTarget = wide ? -0.48 : -0.52;
+      state.mode = mode;
+      if (mobile) {
+        state.radius = state.radiusTarget = 13.5;
+        state.phi = state.phiTarget = 1.03;
+        state.theta = state.thetaTarget = -0.55;
+      } else if (xl) {
+        state.radius = state.radiusTarget = 14.5;
+        state.phi = state.phiTarget = 1.04;
+        state.theta = state.thetaTarget = -0.48;
+      } else if (wide) {
+        state.radius = state.radiusTarget = 15.6;
+        state.phi = state.phiTarget = 1.04;
+        state.theta = state.thetaTarget = -0.48;
+      } else {
+        state.radius = state.radiusTarget = 15.8;
+        state.phi = state.phiTarget = 1.06;
+        state.theta = state.thetaTarget = -0.52;
+      }
     }
     if (opts.onResize) opts.onResize(w, h);
   }
 
   function applyCamera() {
     const s = state;
-    const targetY = 0.4 + s.scroll * 0.6;
+    const targetY = 0.4 + s.scroll * 0.6 + s.focusY * 0.62;
     const px = s.radius * Math.sin(s.phi) * Math.sin(s.theta);
     const py = s.radius * Math.cos(s.phi);
     const pz = s.radius * Math.sin(s.phi) * Math.cos(s.theta);
@@ -604,11 +651,44 @@ function buildThree(THREE, el, state, opts) {
     return Math.abs(OFFSETS[0]) * 2 * explode + PLATE_T;
   }
 
+  // Viewport-gated rendering — pause the rAF loop entirely when /0.1 is
+  // off-screen or the tab is hidden, so we never burn GPU/CPU reading /0.2–/0.5.
+  let running = true;
+  let inView = true;
+  let tabVisible = !document.hidden;
+  function setRunning(v) {
+    if (v === running) return;
+    running = v;
+    if (running) {
+      lastT = performance.now();
+      requestAnimationFrame(tick);
+    }
+  }
+  function updateRunState() {
+    setRunning(inView && tabVisible);
+  }
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => (inView = e.isIntersecting));
+        updateRunState();
+      },
+      { threshold: 0 }
+    );
+    io.observe(el);
+  }
+  function onVisibility() {
+    tabVisible = !document.hidden;
+    updateRunState();
+  }
+  document.addEventListener("visibilitychange", onVisibility);
+
   let lastT = performance.now();
   function tick(now) {
     const dt = Math.min(0.05, (now - lastT) / 1000);
     lastT = now;
     const s = state;
+    const t = now / 1000;
 
     // spring physics for explode
     const k = 120;
@@ -618,19 +698,36 @@ function buildThree(THREE, el, state, opts) {
     s.explode += s.explodeVel * dt;
     s.explode = clamp(s.explode, 0, 1);
 
+    // subtle organic idle drift (pauses 4s after user interaction)
+    if (!s.dragging && s.focusTarget < 0 && now - s.lastInteract > 4000) {
+      s.thetaTarget += dt * 0.045;
+    }
+
     // damped orbit
     s.theta += (s.thetaTarget - s.theta) * Math.min(1, dt * 10);
     s.phi += (s.phiTarget - s.phi) * Math.min(1, dt * 10);
     s.radius += (s.radiusTarget - s.radius) * Math.min(1, dt * 8);
     s.focus += (s.focusTarget - s.focus) * Math.min(1, dt * 12);
 
-    // plates
+    // cinematic focus framing — ease camera elevation toward focused plate
+    const focusedIdx = Math.round(s.focus);
+    s.focusYTarget = s.focusTarget >= 0 ? plateY(focusedIdx, s.explode) : 0;
+    s.focusY += (s.focusYTarget - s.focusY) * Math.min(1, dt * 10);
+
+    // plates — phase-shifted breathing + hover micro-lift + focus emissive
     state.plates.forEach((pl) => {
-      pl.group.position.y = plateY(pl.index, s.explode);
-      const focused = pl.index === Math.round(s.focus) && s.focusTarget >= 0;
+      const i = pl.index;
+      const breath = Math.sin(t * 1.1 + i * 0.85) * 0.035;
+      const hovered = s.hovered === i && s.hovered >= 0;
+      const hoverLift = hovered ? 0.07 : 0;
+      pl.group.position.y = plateY(i, s.explode) + breath + hoverLift;
+      const focused = i === focusedIdx && s.focusTarget >= 0;
       const dim = s.focusTarget >= 0 && !focused;
       const baseEm = pl.baseEmissive ?? 0.12;
-      pl.topMat.emissiveIntensity = lerp(pl.topMat.emissiveIntensity, focused ? 0.62 : dim ? 0.02 : baseEm, Math.min(1, dt * 10));
+      let targetEm = dim ? 0.02 : baseEm;
+      if (focused) targetEm = 0.62;
+      else if (hovered) targetEm = baseEm + 0.18;
+      pl.topMat.emissiveIntensity = lerp(pl.topMat.emissiveIntensity, targetEm, Math.min(1, dt * 10));
       pl.sideMat.emissiveIntensity = lerp(pl.sideMat.emissiveIntensity, focused ? 0.18 : dim ? 0.005 : 0.02, Math.min(1, dt * 10));
       pl.group.scale.setScalar(lerp(pl.group.scale.x, focused ? 1.03 : 1, Math.min(1, dt * 10)));
     });
@@ -641,7 +738,6 @@ function buildThree(THREE, el, state, opts) {
     spineGlow.scale.y = span / 8;
 
     // packets
-    const t = now / 1000;
     const top = span / 2 - 0.1;
     const bottom = -span / 2 + 0.1;
     state.packets.forEach((p) => {
@@ -655,33 +751,78 @@ function buildThree(THREE, el, state, opts) {
 
     applyCamera();
     renderer.render(scene, camera);
-    requestAnimationFrame(tick);
+    if (running) requestAnimationFrame(tick);
   }
 
   // Interactions
-  function onDown(e) {
-    state.dragging = true;
-    state.moved = 0;
-    state.lastX = e.clientX || (e.touches && e.touches[0].clientX) || 0;
-    state.lastY = e.clientY || (e.touches && e.touches[0].clientY) || 0;
+  function updateCursor() {
+    if (state.coarse) {
+      dom.style.cursor = "";
+      return;
+    }
+    if (state.dragging) dom.style.cursor = "grabbing";
+    else if (state.hovered >= 0) dom.style.cursor = "pointer";
+    else dom.style.cursor = "grab";
   }
-  function onMove(e) {
-    if (!state.dragging) return;
-    const x = e.clientX || (e.touches && e.touches[0].clientX) || state.lastX;
-    const y = e.clientY || (e.touches && e.touches[0].clientY) || state.lastY;
-    const dx = x - state.lastX;
-    const dy = y - state.lastY;
-    state.moved += Math.abs(dx) + Math.abs(dy);
+
+  function onDown(e) {
+    const x = e.clientX || 0;
+    const y = e.clientY || 0;
     state.lastX = x;
     state.lastY = y;
+    state.startX = x;
+    state.startY = y;
+    state.moved = 0;
+    state.gestureAxis = null;
+    // Fine pointer (mouse): orbit immediately. Coarse pointer (touch): defer
+    // to axis-lock so vertical swipes always scroll the page natively.
+    state.dragging = !state.coarse;
+    state.lastInteract = performance.now();
+    updateCursor();
+  }
+  function onMove(e) {
+    if (state.coarse) {
+      const x = e.clientX || 0;
+      const y = e.clientY || 0;
+      if (!state.dragging && state.gestureAxis !== "scroll") {
+        const tdx = x - state.startX;
+        const tdy = y - state.startY;
+        if (Math.abs(tdx) + Math.abs(tdy) > 6) {
+          if (Math.abs(tdx) > Math.abs(tdy) * 1.15) {
+            state.gestureAxis = "orbit";
+            state.dragging = true;
+            state.lastX = x;
+            state.lastY = y;
+            updateCursor();
+            return;
+          } else {
+            state.gestureAxis = "scroll";
+            state.dragging = false;
+            return; // release to native scroll
+          }
+        }
+        return;
+      }
+      if (!state.dragging) return;
+    }
+    if (!state.dragging) return;
+    const dx = e.clientX - state.lastX;
+    const dy = e.clientY - state.lastY;
+    state.moved += Math.abs(dx) + Math.abs(dy);
+    state.lastX = e.clientX;
+    state.lastY = e.clientY;
+    state.lastInteract = performance.now();
     state.thetaTarget += dx * 0.008;
     state.phiTarget = clamp(state.phiTarget - dy * 0.006, 0.35, 1.55);
   }
   function onUp(e) {
     state.dragging = false;
-    if (state.moved < 6) {
+    state.lastInteract = performance.now();
+    if (state.gestureAxis !== "scroll" && state.moved < 6) {
       pick(e);
     }
+    state.gestureAxis = null;
+    updateCursor();
   }
   function pick(e) {
     const rect = el.getBoundingClientRect();
@@ -698,24 +839,55 @@ function buildThree(THREE, el, state, opts) {
       focus(idx);
     }
   }
+  function onHover(e) {
+    if (state.coarse || state.dragging) return;
+    const rect = el.getBoundingClientRect();
+    pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(pointer, camera);
+    const meshes = state.plates.map((p) => p.mesh);
+    const hits = raycaster.intersectObjects(meshes, false);
+    const idx = hits.length ? hits[0].object.userData.index : -1;
+    if (idx !== state.hovered) {
+      state.hovered = idx;
+      updateCursor();
+      if (idx >= 0) Audio.detent();
+    }
+  }
   function onWheel(e) {
+    // Never hijack page scroll on hover — only zoom the machine with Ctrl/Alt.
+    if (!e.ctrlKey && !e.altKey) return;
+    e.preventDefault();
     state.radiusTarget = clamp(state.radiusTarget + e.deltaY * 0.004, 6.5, 16);
+    state.lastInteract = performance.now();
   }
   function focus(idx) {
     if (idx < 0 || idx > 4) return;
     state.focusTarget = state.focusTarget === idx ? -1 : idx;
-    if (state.focusTarget >= 0) Audio.click();
+    state.lastInteract = performance.now();
+    if (state.focusTarget >= 0) {
+      Audio.click();
+      Audio.haptic("tap");
+    } else {
+      Audio.haptic("tap");
+    }
     if (opts.onFocus) opts.onFocus(state.focusTarget);
   }
 
   const dom = renderer.domElement;
   dom.style.display = "block";
-  dom.style.touchAction = "none";
+  dom.style.touchAction = state.coarse ? "pan-y" : "none";
   dom.addEventListener("pointerdown", onDown);
   window.addEventListener("pointermove", onMove);
   window.addEventListener("pointerup", onUp);
-  dom.addEventListener("wheel", onWheel, { passive: true });
+  dom.addEventListener("pointermove", onHover);
+  dom.addEventListener("pointerleave", () => {
+    state.hovered = -1;
+    updateCursor();
+  });
+  dom.addEventListener("wheel", onWheel, { passive: false });
   window.addEventListener("resize", resize);
+  updateCursor();
 
   resize();
   requestAnimationFrame(tick);
@@ -723,14 +895,19 @@ function buildThree(THREE, el, state, opts) {
   return {
     fallback: false,
     focus,
+    isPaused() {
+      return !running;
+    },
     setExplode(v) {
       state.explodeTarget = clamp(v, 0, 1);
     },
     toggleExplode() {
       const target = state.explodeTarget > 0.5 ? 0 : 1;
       state.explodeTarget = target;
+      state.lastInteract = performance.now();
       if (target === 0) Audio.collapse();
       else Audio.explode();
+      Audio.haptic("snap");
       return target;
     },
     isExploded() {
@@ -759,8 +936,11 @@ function buildThree(THREE, el, state, opts) {
       dom.removeEventListener("pointerdown", onDown);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerup", onUp);
+      dom.removeEventListener("pointermove", onHover);
+      dom.removeEventListener("pointerleave", () => {});
       dom.removeEventListener("wheel", onWheel);
       window.removeEventListener("resize", resize);
+      document.removeEventListener("visibilitychange", onVisibility);
       renderer.dispose();
       if (dom.parentNode) dom.parentNode.removeChild(dom);
     },
@@ -931,9 +1111,10 @@ function buildCanvas2D(el, state, opts) {
     g.lineWidth = 2;
     line(spTop, spBot);
     const t = now / 1000;
-    for (let i = 0; i < PACKET_COUNT; i++) {
+    const nPackets = packetCount();
+    for (let i = 0; i < nPackets; i++) {
       const dir = i % 2 === 0 ? 1 : -1;
-      let pos = (i / PACKET_COUNT + t * (0.12 + ((i * 37) % 10) / 40) * dir) % 1;
+      let pos = (i / nPackets + t * (0.12 + ((i * 37) % 10) / 40) * dir) % 1;
       pos = ((pos % 1) + 1) % 1;
       const p = project(0, lerp(bottom, top, pos), 0);
       g.fillStyle = dir > 0 ? "rgba(127,227,255,0.8)" : "rgba(255,178,127,0.8)";
@@ -986,36 +1167,70 @@ function buildCanvas2D(el, state, opts) {
   }
 
   function onDown(e) {
-    state.dragging = true;
+    const x = e.clientX || 0;
+    const y = e.clientY || 0;
+    state.lastX = x;
+    state.lastY = y;
+    state.startX = x;
+    state.startY = y;
     state.moved = 0;
-    state.lastX = e.clientX || (e.touches && e.touches[0].clientX) || 0;
-    state.lastY = e.clientY || (e.touches && e.touches[0].clientY) || 0;
+    state.gestureAxis = null;
+    state.dragging = !state.coarse;
+    state.lastInteract = performance.now();
   }
   function onMove(e) {
+    if (state.coarse) {
+      const x = e.clientX || 0;
+      const y = e.clientY || 0;
+      if (!state.dragging && state.gestureAxis !== "scroll") {
+        const tdx = x - state.startX;
+        const tdy = y - state.startY;
+        if (Math.abs(tdx) + Math.abs(tdy) > 6) {
+          if (Math.abs(tdx) > Math.abs(tdy) * 1.15) {
+            state.gestureAxis = "orbit";
+            state.dragging = true;
+            state.lastX = x;
+            return;
+          } else {
+            state.gestureAxis = "scroll";
+            state.dragging = false;
+            return;
+          }
+        }
+        return;
+      }
+      if (!state.dragging) return;
+    }
     if (!state.dragging) return;
-    const x = e.clientX || (e.touches && e.touches[0].clientX) || state.lastX;
+    const x = e.clientX || state.lastX;
     const dx = x - state.lastX;
     state.moved += Math.abs(dx);
     state.lastX = x;
+    state.lastInteract = performance.now();
     state.thetaTarget += dx * 0.01;
   }
   function onUp(e) {
     state.dragging = false;
+    state.lastInteract = performance.now();
     const x = e.clientX !== undefined ? e.clientX : e.touches && e.touches[0].clientX;
     const y = e.clientY !== undefined ? e.clientY : e.touches && e.touches[0].clientY;
-    if (state.moved < 6 && x !== undefined) {
+    if (state.gestureAxis !== "scroll" && state.moved < 6 && x !== undefined) {
       const rect = el.getBoundingClientRect();
       pick(x - rect.left, y - rect.top);
     }
+    state.gestureAxis = null;
   }
   function focus(idx) {
     if (idx < 0 || idx > 4) return;
     state.focusTarget = state.focusTarget === idx ? -1 : idx;
+    state.lastInteract = performance.now();
+    Audio.haptic("tap");
     if (state.focusTarget >= 0) Audio.click();
     if (opts.onFocus) opts.onFocus(state.focusTarget);
   }
 
-  canvas.style.touchAction = "none";
+  state.coarse = isCoarsePointer();
+  canvas.style.touchAction = state.coarse ? "pan-y" : "none";
   canvas.addEventListener("pointerdown", onDown);
   window.addEventListener("pointermove", onMove);
   window.addEventListener("pointerup", onUp);
@@ -1027,14 +1242,19 @@ function buildCanvas2D(el, state, opts) {
   return {
     fallback: true,
     focus,
+    isPaused() {
+      return false;
+    },
     setExplode(v) {
       state.explodeTarget = clamp(v, 0, 1);
     },
     toggleExplode() {
       const target = state.explodeTarget > 0.5 ? 0 : 1;
       state.explodeTarget = target;
+      state.lastInteract = performance.now();
       if (target === 0) Audio.collapse();
       else Audio.explode();
+      Audio.haptic("snap");
       return target;
     },
     isExploded() {

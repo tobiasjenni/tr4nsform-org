@@ -1,15 +1,39 @@
 /**
- * TR4NSFORM v2 — Procedural Micro-Tactility Audio
+ * TR4NSFORM v2 — Procedural Micro-Tactility Audio + Haptics
  * ------------------------------------------------------------------
  * Zero-KB synthesized sound. Muted by default; every sound is a crisp,
  * low-gain mechanical transient. Never throws if AudioContext is
  * blocked or unavailable.
+ *
+ * `Audio.haptic(kind)` uses the Vibration API for real hardware feedback
+ * on Android (silently no-ops on iOS/desktop), and is intentionally
+ * independent of the Web Audio `enabled` flag so tactile press always
+ * feels alive.
  */
 
 const Audio = (() => {
   let ctx = null;
   let master = null;
   let enabled = false;
+
+  // Vibration patterns (ms) — Android-only, safe no-op elsewhere.
+  const HAPTICS = {
+    tap: 8,
+    snap: [10, 22, 12],
+    tick: 4,
+    success: [12, 28, 16],
+  };
+
+  function haptic(kind) {
+    try {
+      const v = navigator.vibrate;
+      if (typeof v === "function") {
+        v(HAPTICS[kind] || 0);
+      }
+    } catch (e) {
+      /* noop — never throw on iOS/desktop */
+    }
+  }
 
   function ensure() {
     if (ctx) return true;
@@ -165,6 +189,7 @@ const Audio = (() => {
     collapse,
     tick,
     success,
+    haptic,
   };
 })();
 

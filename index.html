@@ -6,14 +6,17 @@
   <title>TR4NSFORM — Sovereign AI &amp; Real Infrastructure</title>
   <meta name="description" content="Sovereign AI, software engineering and real infrastructure — from always-on private servers to regulated Swiss financial rails. Delivered by Tr4nsform APAC PTE. LTD.">
   <meta name="theme-color" content="#06070a">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2.1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js">
   <script type="importmap">
     { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
   </script>
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=2.1">
 </head>
 <body>
 
@@ -55,6 +58,7 @@
         </button>
       </div>
     </div>
+    <div class="topbar-progress" aria-hidden="true"><span class="topbar-progress-fill" id="topbar-progress-fill"></span></div>
   </header>
 
   <!-- Mobile drawer -->
@@ -68,6 +72,10 @@
         </button>
       </div>
       <div class="drawer-links" id="drawer-links"></div>
+      <button type="button" class="drawer-audio" id="drawer-audio" aria-pressed="false">
+        <span class="drawer-audio-label">Tactile Audio</span>
+        <span class="mono drawer-audio-state" id="drawer-audio-state">OFF</span>
+      </button>
       <button type="button" class="btn btn-invert drawer-cta" data-config-open data-config-path="diy">Start Transformation</button>
     </div>
   </div>
@@ -79,33 +87,29 @@
     <!-- ============================================================ -->
     <section class="chapter machine-chapter" id="0.1" data-chapter="0.1" data-theme="spatial-dark" aria-label="Chapter 0.1 — Sovereign Machine">
       <div class="machine-stage" id="machine-stage">
-        <div class="machine-mount" id="machine-mount"></div>
-        <svg class="machine-leaders" id="machine-leaders" aria-hidden="true"></svg>
-
-        <div class="machine-hud" aria-hidden="false">
-          <div class="machine-hud-top">
-            <div class="machine-head">
-              <span class="mono chapter-marker">/0.1 — SOVEREIGN MACHINE</span>
-              <h1 class="machine-title">Five layers.<br>One sovereign machine.</h1>
-              <p class="machine-lede">Rotate, explode, and inspect the exact stack we build on — from feed-ready manuals to regulated Swiss rails.</p>
-              <div class="machine-ctas">
-                <button type="button" class="btn btn-invert machine-cta" data-config-open data-config-path="diy">Configure Your Stack <span class="arrow">-&gt;</span></button>
-                <a class="scroll-hint" href="#0.2" data-scroll="#0.2">Scroll to explore <span class="arrow-down">↓</span></a>
-              </div>
-            </div>
-            <div class="machine-controls">
-              <button type="button" class="explode-btn" id="explode-btn" aria-pressed="false">[ COLLAPSE ]</button>
-              <span class="mono machine-hint">drag to orbit · scroll to lift</span>
-            </div>
-          </div>
-
-          <div class="machine-callouts" id="machine-callouts"></div>
-
-          <div class="machine-bottom">
-            <div class="machine-scrub" id="machine-scrub"></div>
-            <div class="machine-spec" id="machine-spec" aria-live="polite"></div>
+        <div class="machine-head reveal-mask">
+          <span class="mono chapter-marker">/0.1 — SOVEREIGN MACHINE</span>
+          <h1 class="machine-title">Five layers.<br>One sovereign machine.</h1>
+          <p class="machine-lede">Rotate, explode, and inspect the exact stack we build on — from feed-ready manuals to regulated Swiss rails.</p>
+          <div class="machine-ctas">
+            <button type="button" class="btn btn-invert machine-cta" data-config-open data-config-path="diy">Configure Your Stack <span class="arrow">-&gt;</span></button>
+            <a class="scroll-hint" href="#0.2" data-scroll="#0.2">Scroll to explore <span class="arrow-down">↓</span></a>
           </div>
         </div>
+
+        <div class="machine-mount" id="machine-mount"></div>
+
+        <svg class="machine-leaders" id="machine-leaders" aria-hidden="true"></svg>
+
+        <div class="machine-frame-ui">
+          <span class="mono machine-hint"><span class="hint-d">drag to orbit · scroll to lift</span><span class="hint-m">DRAG ↔ ROTATE</span></span>
+          <button type="button" class="explode-btn" id="explode-btn" aria-pressed="false">[ COLLAPSE ]</button>
+        </div>
+
+        <div class="machine-callouts" id="machine-callouts"></div>
+
+        <div class="machine-scrub" id="machine-scrub"></div>
+        <div class="machine-spec" id="machine-spec" aria-live="polite"></div>
       </div>
     </section>
 
@@ -114,14 +118,14 @@
     <!-- ============================================================ -->
     <section class="chapter swiss-chapter" id="0.2" data-chapter="0.2" data-theme="swiss-daylight" aria-label="Chapter 0.2 — Swiss Daylight Monolith">
       <div class="container">
-        <header class="chapter-head">
+        <header class="chapter-head reveal-mask">
           <span class="mono chapter-marker">/0.2 — SWISS DAYLIGHT</span>
           <h2 class="display">Daylight, plaster,<br>and a single black monolith.</h2>
           <p class="lede">Sovereign infrastructure does not need to look like a render. It needs to be real. We build on concrete hardware, hardened servers and clear separation — the same discipline behind Swiss architecture.</p>
         </header>
 
         <figure class="monolith" data-reveal>
-          <img src="assets/swiss-monolith.webp" alt="Brutalist sunlit concrete skylight chamber with a single black server monolith" loading="lazy">
+          <img src="assets/swiss-monolith.webp" data-parallax alt="Brutalist sunlit concrete skylight chamber with a single black server monolith" loading="lazy" decoding="async">
           <figcaption class="monolith-caption">
             <span class="mono">SOVEREIGN CORE — ONE MONOLITH, OWNED OUTRIGHT</span>
             <span>No shared tenancy. No vendor lock-in.</span>
@@ -147,7 +151,7 @@
         </div>
 
         <figure class="monolith observatory" data-reveal>
-          <img src="assets/enterprise-observatory.webp" alt="Zurich alpine boardroom with a floating holographic network" loading="lazy">
+          <img src="assets/enterprise-observatory.webp" alt="Zurich alpine boardroom with a floating holographic network" loading="lazy" decoding="async">
           <figcaption class="monolith-caption">
             <span class="mono">ENTERPRISE — EXECUTIVE DISCOVERY</span>
             <span>We begin with your organization, not a slide deck.</span>
@@ -169,7 +173,7 @@
     <!-- ============================================================ -->
     <section class="chapter os-chapter" id="0.3" data-chapter="0.3" data-theme="carbon-os" aria-label="Chapter 0.3 — Living Sovereign OS">
       <div class="container">
-        <header class="chapter-head">
+        <header class="chapter-head reveal-mask">
           <span class="mono chapter-marker">/0.3 — LIVING SOVEREIGN OS</span>
           <h2 class="display">A topology you can<br>click and feed.</h2>
           <p class="lede">This is not a diagram. It is the live routing architecture — six nodes, one sovereign OS, and a blueprint installer you drop straight into your own AI.</p>
@@ -202,7 +206,7 @@
           </aside>
         </div>
 
-        <div class="calc-strip" id="calc-strip">
+        <div class="calc-strip reveal-mask" id="calc-strip">
           <div class="calc-copy">
             <span class="mono calc-kicker">COST-ROUTING CALCULATOR</span>
             <h3 class="calc-title">Boss + Specialists routing.<br>Pay for the model the task deserves.</h3>
@@ -230,7 +234,7 @@
     <!-- ============================================================ -->
     <section class="chapter banking-chapter" id="0.4" data-chapter="0.4" data-theme="swiss-daylight" aria-label="Chapter 0.4 — Swiss Banking Rails">
       <div class="container">
-        <header class="chapter-head">
+        <header class="chapter-head reveal-mask">
           <span class="mono chapter-marker">/0.4 — SWISS BANKING RAILS</span>
           <h2 class="display">Institutional rails,<br>delivered independently.</h2>
           <p class="lede">Organizations transforming their AI and digital operations can plug into institutional Swiss financial infrastructure through our regulated partner.</p>
@@ -238,7 +242,7 @@
 
         <div class="swiss-split">
           <figure class="swiss-visual" data-reveal>
-            <img src="assets/swiss-rails.webp" alt="Dark Swiss granite financial sanctuary vault with a luminous bridge" loading="lazy">
+            <img src="assets/swiss-rails.webp" data-parallax alt="Dark Swiss granite financial sanctuary vault with a luminous bridge" loading="lazy" decoding="async">
           </figure>
           <div class="swiss-content" data-reveal>
             <span class="mono swiss-kicker">SWISS FIAT AG — LUCERNE</span>
@@ -275,7 +279,7 @@
     <!-- ============================================================ -->
     <section class="chapter personal-chapter" id="0.5" data-chapter="0.5" data-theme="spatial-dark" aria-label="Chapter 0.5 — Personal Mechanics">
       <div class="container">
-        <header class="chapter-head">
+        <header class="chapter-head reveal-mask">
           <span class="mono chapter-marker">/0.5 — PERSONAL MECHANICS</span>
           <h2 class="display">Clarity for the<br>people who lead.</h2>
           <p class="lede">Organizational transformation starts with the clarity of its leaders. Quietly separated, deeply personal systems — built to the same sovereign standard.</p>
@@ -283,7 +287,7 @@
 
         <div class="personal-grid">
           <figure class="personal-visual" data-reveal>
-            <img src="assets/personal-mechanics.webp" alt="Celestial obsidian and gold Human Design mandala with a human silhouette" loading="lazy">
+            <img src="assets/personal-mechanics.webp" alt="Celestial obsidian and gold Human Design mandala with a human silhouette" loading="lazy" decoding="async">
             <figcaption class="mono">RAVE MECHANICS — SUB-ARCSECOND HUMAN DESIGN ENGINE</figcaption>
           </figure>
           <div class="personal-cards">
@@ -303,7 +307,7 @@
         </div>
 
         <div class="faq-block">
-          <header class="chapter-head">
+          <header class="chapter-head reveal-mask">
             <span class="mono chapter-marker">EXECUTIVE FAQ</span>
             <h2 class="display">Answers, before you ask.</h2>
           </header>
@@ -466,6 +470,6 @@
     </div>
   </div>
 
-  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/app.js?v=2.1"></script>
 </body>
 </html>

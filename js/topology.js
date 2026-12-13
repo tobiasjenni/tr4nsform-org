@@ -245,6 +245,7 @@ export function initTopology(root) {
   function selectNode(id) {
     selectedNode = id;
     Audio.click();
+    Audio.haptic("tap");
     // highlight classes
     Object.keys(nodeEls).forEach((k) => {
       nodeEls[k].classList.toggle("is-selected", k === id);
@@ -408,6 +409,7 @@ export function initTopology(root) {
       appendConsole("VERIFICATION COMPLETE — system live", "sim-success");
       reserveBtn.classList.add("is-ready");
       Audio.success();
+      Audio.haptic("success");
     }
     simRunning = false;
     runBtn.disabled = false;
@@ -424,23 +426,85 @@ export function initTopology(root) {
   // --- Cost calculator --------------------------------------------
   function initCalculator() {
     const SAVINGS = 0.72;
-    function update() {
-      const v = parseInt(calcSlider.value, 10);
-      const monthly = Math.round(v * SAVINGS);
-      const annual = monthly * 12;
-      calcSpend.textContent = "$" + v.toLocaleString("en-US") + "/mo";
-      calcMonthly.textContent = "$" + monthly.toLocaleString("en-US");
-      calcAnnual.textContent = "$" + annual.toLocaleString("en-US");
+    let cur = { spend: 0, monthly: 0, annual: 0 };
+    let target = { spend: 0, monthly: 0, annual: 0 };
+    let raf = null;
+    let hasAnimated = false;
+    let lastHapticValue = parseInt(calcSlider.value, 10);
+
+    function fmt(n) {
+      return "$" + Math.round(n).toLocaleString("en-US");
     }
+
+    function tickTween() {
+      cur.spend += (target.spend - cur.spend) * 0.16;
+      cur.monthly += (target.monthly - cur.monthly) * 0.16;
+      cur.annual += (target.annual - cur.annual) * 0.16;
+      const done =
+        Math.abs(target.spend - cur.spend) < 1 &&
+        Math.abs(target.monthly - cur.monthly) < 1 &&
+        Math.abs(target.annual - cur.annual) < 1;
+      if (done) {
+        cur = { ...target };
+      }
+      calcSpend.textContent = fmt(cur.spend) + "/mo";
+      calcMonthly.textContent = fmt(cur.monthly);
+      calcAnnual.textContent = fmt(cur.annual);
+      if (!done) {
+        raf = requestAnimationFrame(tickTween);
+      } else {
+        raf = null;
+      }
+    }
+
+    function setTarget(v) {
+      target.spend = v;
+      target.monthly = Math.round(v * SAVINGS);
+      target.annual = target.monthly * 12;
+      if (!raf) raf = requestAnimationFrame(tickTween);
+    }
+
     calcSlider.addEventListener("input", () => {
-      update();
+      const v = parseInt(calcSlider.value, 10);
+      setTarget(v);
       Audio.detent();
+      if (Math.abs(v - lastHapticValue) >= 500) {
+        lastHapticValue = v;
+        Audio.haptic("tick");
+      }
     });
-    update();
+
+    // Count up from $0 the first time the strip scrolls into view.
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting && !hasAnimated) {
+              hasAnimated = true;
+              setTarget(parseInt(calcSlider.value, 10));
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+      io.observe(calcSlider.closest(".calc-strip") || calcSlider);
+    } else {
+      setTarget(parseInt(calcSlider.value, 10));
+    }
   }
 
   // --- Animation loop ---------------------------------------------
   let lastT = performance.now();
+  let running = true;
+  function setRunning(v) {
+    if (v === running) return;
+    running = v;
+    if (running) {
+      lastT = performance.now();
+      requestAnimationFrame(animate);
+    }
+    if (root) root.classList.toggle("is-paused", !running);
+  }
   function animate(now) {
     const dt = Math.min(0.05, (now - lastT) / 1000);
     lastT = now;
@@ -451,22 +515,47 @@ export function initTopology(root) {
       p.el.setAttribute("cx", pt.x);
       p.el.setAttribute("cy", pt.y);
     });
-    requestAnimationFrame(animate);
+    if (running) requestAnimationFrame(animate);
   }
+
+  // Pause the packet loop + beam CSS animation when /0.3 is off-screen.
+  let inView = true;
+  let tabVisible = !document.hidden;
+  function updateRunState() {
+    setRunning(inView && tabVisible);
+  }
+  if ("IntersectionObserver" in window && root) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => (inView = e.isIntersecting));
+        updateRunState();
+      },
+      { threshold: 0 }
+    );
+    io.observe(root);
+  }
+  function onVisibility() {
+    tabVisible = !document.hidden;
+    updateRunState();
+  }
+  document.addEventListener("visibilitychange", onVisibility);
 
   // --- Wire events ------------------------------------------------
   inspectModeBtn.addEventListener("click", () => {
     setMode("inspect");
     Audio.click();
+    Audio.haptic("tap");
   });
   simModeBtn.addEventListener("click", () => {
     setMode("sim");
     Audio.click();
+    Audio.haptic("tap");
   });
   runBtn.addEventListener("click", () => {
     if (simRunning) {
       simCancel = true;
     } else {
+      Audio.haptic("snap");
       runSimulation();
     }
   });
@@ -485,6 +574,7 @@ export function initTopology(root) {
     runSimulation,
     setMode,
     selectManual,
+    isPaused: () => !running,
   };
 }
 
