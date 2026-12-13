@@ -1,49 +1,55 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="spatial-dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TR4NSFORM — Sovereign AI & Real Infrastructure</title>
-  <meta name="description" content="Transform your organization with sovereign AI and real infrastructure. Buy plug-and-play AI manuals, launch live with our IT architects, or transform your entire company — from always-on private AI servers to Swiss-regulated financial rails.">
+  <title>TR4NSFORM — Sovereign AI &amp; Real Infrastructure</title>
+  <meta name="description" content="Sovereign AI, software engineering and real infrastructure — from always-on private servers to regulated Swiss financial rails. Delivered by Tr4nsform APAC PTE. LTD.">
   <meta name="theme-color" content="#06070a">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+  </script>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-  <!-- Scroll progress hairline -->
-  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <!-- Scroll progress rail -->
+  <div class="scroll-rail" id="scroll-rail" aria-hidden="true">
+    <div class="scroll-rail-fill" id="scroll-rail-fill"></div>
+    <div class="scroll-rail-ticks" id="scroll-rail-ticks"></div>
+  </div>
 
-  <!-- ============================================================== -->
-  <!-- Navbar                                                         -->
-  <!-- ============================================================== -->
-  <header class="navbar" id="navbar">
-    <div class="navbar-inner">
-      <a class="brand" href="#top" aria-label="TR4NSFORM — home">
+  <!-- ============================================================ -->
+  <!-- Topbar                                                        -->
+  <!-- ============================================================ -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="topbar-brand" href="#0.1" data-scroll="#0.1" aria-label="TR4NSFORM — home">
         <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <path d="M16 3.5 L28.5 27" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-          <path d="M16 3.5 L3.5 27" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/>
-          <path d="M16 3.5 V27" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-          <path d="M7 29 H25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-          <circle cx="16" cy="15.2" r="1.5" fill="currentColor"/>
+          <rect x="2" y="2" width="28" height="28" stroke="currentColor" stroke-width="2"/>
+          <path d="M13 9h6v14h-6zM9 13h14v6H9z" fill="currentColor"/>
         </svg>
-        <span class="brand-wordmark">TR<span class="num">4</span>NSFORM</span>
+        <span class="brand-word">TR4NSFORM</span>
       </a>
 
-      <nav class="nav-links" aria-label="Primary">
-        <a class="nav-link" href="#paths">Paths</a>
-        <a class="nav-link" href="#manuals">DIY Manuals</a>
-        <a class="nav-link" href="#ecosystem">Ecosystem</a>
-        <a class="nav-link" href="#banking">Swiss Banking</a>
-        <a class="nav-link" href="#personal">Personal</a>
-      </nav>
+      <button class="chapter-indicator" id="chapter-indicator" data-scroll="#0.1" aria-label="Current chapter">
+        <span class="mono" id="chapter-num">/0.1</span>
+        <span class="chapter-label" id="chapter-label">Sovereign Machine</span>
+      </button>
 
-      <div class="nav-actions">
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to Alabaster light theme" aria-pressed="false"></button>
-        <button type="button" class="btn btn-gold btn-sm" data-config data-config-path="diy">Start Transformation</button>
+      <div class="topbar-actions">
+        <button type="button" class="audio-toggle" id="audio-toggle" aria-pressed="false" aria-label="Toggle sound">
+          <span class="audio-ico" aria-hidden="true"></span>
+          <span id="audio-state">AUDIO OFF</span>
+        </button>
+        <button type="button" class="cmd-k" id="cmd-k-btn" aria-label="Open command palette">
+          <span class="mono">[ CMD+K ]</span>
+        </button>
+        <button type="button" class="btn btn-invert topbar-cta" data-config-open data-config-path="diy">Start</button>
         <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -56,233 +62,163 @@
     <div class="drawer-scrim" data-drawer-close></div>
     <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menu">
       <div class="drawer-head">
-        <span class="brand-wordmark">TR<span class="num">4</span>NSFORM</span>
+        <span class="brand-word">TR4NSFORM</span>
         <button type="button" class="drawer-close" id="drawer-close" aria-label="Close menu">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
       </div>
-      <a class="drawer-link" href="#paths">Paths <span class="mono">01</span></a>
-      <a class="drawer-link" href="#manuals">DIY Manuals <span class="mono">02</span></a>
-      <a class="drawer-link" href="#ecosystem">Ecosystem <span class="mono">03</span></a>
-      <a class="drawer-link" href="#banking">Swiss Banking <span class="mono">04</span></a>
-      <a class="drawer-link" href="#personal">Personal <span class="mono">05</span></a>
-      <button type="button" class="btn btn-gold btn-block drawer-cta" data-config data-config-path="diy">Start Transformation</button>
+      <div class="drawer-links" id="drawer-links"></div>
+      <button type="button" class="btn btn-invert drawer-cta" data-config-open data-config-path="diy">Start Transformation</button>
     </div>
   </div>
 
   <main id="top">
 
     <!-- ============================================================ -->
-    <!-- Hero                                                         -->
+    <!-- /0.1 — Exploded Sovereign Machine                            -->
     <!-- ============================================================ -->
-    <section class="hero" id="hero" aria-label="Introduction">
-      <div class="hero-media" aria-hidden="true">
-        <div class="hero-poster"></div>
-        <video class="hero-video" id="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/hero-core.webp">
-          <source src="assets/hero-loop.mp4" type="video/mp4">
-        </video>
-      </div>
-      <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+    <section class="chapter machine-chapter" id="0.1" data-chapter="0.1" data-theme="spatial-dark" aria-label="Chapter 0.1 — Sovereign Machine">
+      <div class="machine-stage" id="machine-stage">
+        <div class="machine-mount" id="machine-mount"></div>
+        <svg class="machine-leaders" id="machine-leaders" aria-hidden="true"></svg>
 
-      <div class="container hero-inner">
-        <div class="hero-content">
-          <span class="eyebrow">Singapore · Lucerne · Sovereign AI &amp; Infrastructure</span>
-          <h1 class="display hero-title">Transform Your Organization with <span class="accent">Sovereign AI</span> &amp; Real Infrastructure.</h1>
-          <p class="hero-sub">Buy plug-and-play AI manuals you feed straight to your agents, launch live with our IT architects, or transform your entire company — from always-on private AI servers to Swiss-regulated financial rails.</p>
-          <div class="hero-ctas">
-            <a href="#manuals" class="btn btn-gold">
-              Explore DIY AI Manuals
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <button type="button" class="btn btn-ghost" data-config data-config-path="enterprise">Book Enterprise Discovery</button>
+        <div class="machine-hud" aria-hidden="false">
+          <div class="machine-hud-top">
+            <div class="machine-head">
+              <span class="mono chapter-marker">/0.1 — SOVEREIGN MACHINE</span>
+              <h1 class="machine-title">Five layers.<br>One sovereign machine.</h1>
+              <p class="machine-lede">Rotate, explode, and inspect the exact stack we build on — from feed-ready manuals to regulated Swiss rails.</p>
+              <div class="machine-ctas">
+                <button type="button" class="btn btn-invert machine-cta" data-config-open data-config-path="diy">Configure Your Stack <span class="arrow">-&gt;</span></button>
+                <a class="scroll-hint" href="#0.2" data-scroll="#0.2">Scroll to explore <span class="arrow-down">↓</span></a>
+              </div>
+            </div>
+            <div class="machine-controls">
+              <button type="button" class="explode-btn" id="explode-btn" aria-pressed="false">[ COLLAPSE ]</button>
+              <span class="mono machine-hint">drag to orbit · scroll to lift</span>
+            </div>
           </div>
-          <div class="hero-trust">
-            <span class="trust-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M4 18h16M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 3 3 7h18z"/></svg>
-              Tr4nsform APAC PTE. LTD. (Singapore)
-            </span>
-            <span class="trust-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/></svg>
-              Financial Rails via Swiss Fiat AG (SO-FIT SRO)
-            </span>
-            <span class="trust-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
-              Zero-Lock-In Sovereign Stack
-            </span>
+
+          <div class="machine-callouts" id="machine-callouts"></div>
+
+          <div class="machine-bottom">
+            <div class="machine-scrub" id="machine-scrub"></div>
+            <div class="machine-spec" id="machine-spec" aria-live="polite"></div>
           </div>
         </div>
-
-        <div class="hero-metrics" id="hero-metrics"></div>
       </div>
     </section>
 
     <!-- ============================================================ -->
-    <!-- Paths                                                        -->
+    <!-- /0.2 — Swiss Architectural Monolith                          -->
     <!-- ============================================================ -->
-    <section class="section" id="paths">
+    <section class="chapter swiss-chapter" id="0.2" data-chapter="0.2" data-theme="swiss-daylight" aria-label="Chapter 0.2 — Swiss Daylight Monolith">
       <div class="container">
-        <header class="section-head" data-reveal>
-          <span class="eyebrow">The Three Ways</span>
-          <h2 class="display">Three Clear Ways to Transform</h2>
-          <p class="lede">Start wherever you are. Every path runs on the same sovereign, zero-lock-in stack — and each one upgrades cleanly into the next.</p>
-        </header>
-        <div class="paths-grid" id="paths-grid"></div>
-      </div>
-    </section>
-
-    <!-- ============================================================ -->
-    <!-- DIY Manuals                                                  -->
-    <!-- ============================================================ -->
-    <section class="section section-alt" id="manuals">
-      <div class="container">
-        <header class="section-head" data-reveal>
-          <span class="eyebrow">DIY AI Blueprint Manuals</span>
-          <h2 class="display">Feed Directly to Your AI</h2>
-          <p class="lede">Select a manual to preview its exact installer prompt and the deployment checklist your AI will execute — then reserve it for priority access.</p>
+        <header class="chapter-head">
+          <span class="mono chapter-marker">/0.2 — SWISS DAYLIGHT</span>
+          <h2 class="display">Daylight, plaster,<br>and a single black monolith.</h2>
+          <p class="lede">Sovereign infrastructure does not need to look like a render. It needs to be real. We build on concrete hardware, hardened servers and clear separation — the same discipline behind Swiss architecture.</p>
         </header>
 
-        <figure class="featured-visual" data-reveal>
-          <img src="assets/infra-blueprint.webp" alt="Sovereign AI server monolith surrounded by floating champagne-gold circuit plates" loading="lazy">
-          <figcaption class="overlay">
-            <div class="featured-caption">
-              <span class="mono">Sovereign Infrastructure</span>
-              <h3>Build on hardware and memory you actually own.</h3>
-              <p>Every manual ships as a feed-ready prompt installer your agent executes end-to-end — no lock-in, no recurring dependency.</p>
-            </div>
+        <figure class="monolith" data-reveal>
+          <img src="assets/swiss-monolith.webp" alt="Brutalist sunlit concrete skylight chamber with a single black server monolith" loading="lazy">
+          <figcaption class="monolith-caption">
+            <span class="mono">SOVEREIGN CORE — ONE MONOLITH, OWNED OUTRIGHT</span>
+            <span>No shared tenancy. No vendor lock-in.</span>
           </figcaption>
         </figure>
 
-        <div class="manuals-layout">
-          <div class="manual-selector" id="manual-selector"></div>
+        <div class="swiss-notes">
+          <div class="swiss-note" data-reveal>
+            <span class="mono swiss-note-num">01</span>
+            <h3>Concrete, not chrome</h3>
+            <p>Every layer of the stack is chosen for durability and ownership — Ubuntu VPS, non-root Docker, encrypted off-server backups — not for demo appeal.</p>
+          </div>
+          <div class="swiss-note" data-reveal>
+            <span class="mono swiss-note-num">02</span>
+            <h3>One monolith, five disciplines</h3>
+            <p>Manuals, servers, platforms, financial rails and human mechanics collapse into a single, airtight, sovereign whole you actually control.</p>
+          </div>
+          <div class="swiss-note" data-reveal>
+            <span class="mono swiss-note-num">03</span>
+            <h3>Light on the surface, hard underneath</h3>
+            <p>Bone-white clarity on top, precision engineering beneath. The architecture is the product.</p>
+          </div>
+        </div>
 
-          <aside class="blueprint-console" id="blueprint-console" aria-live="polite">
-            <div class="console-bar">
-              <span class="console-dot"></span><span class="console-dot"></span><span class="console-dot"></span>
-              <span class="mono">blueprint-installer</span>
+        <figure class="monolith observatory" data-reveal>
+          <img src="assets/enterprise-observatory.webp" alt="Zurich alpine boardroom with a floating holographic network" loading="lazy">
+          <figcaption class="monolith-caption">
+            <span class="mono">ENTERPRISE — EXECUTIVE DISCOVERY</span>
+            <span>We begin with your organization, not a slide deck.</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <nav class="dock" id="dock" aria-label="Primary actions">
+        <a class="dock-item" href="#0.3" data-scroll="#0.3"><span class="mono">01</span>DIY Blueprints</a>
+        <button class="dock-item" type="button" data-config-open data-config-path="guided"><span class="mono">02</span>Guided Setup</button>
+        <button class="dock-item" type="button" data-config-open data-config-path="enterprise"><span class="mono">03</span>Enterprise</button>
+        <a class="dock-item" href="#0.4" data-scroll="#0.4"><span class="mono">04</span>Swiss Banking</a>
+        <button class="dock-item dock-enter" type="button" id="dock-enter"><span class="mono">05</span>Enter System <span class="arrow">-&gt;</span></button>
+      </nav>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- /0.3 — The Living Sovereign OS                               -->
+    <!-- ============================================================ -->
+    <section class="chapter os-chapter" id="0.3" data-chapter="0.3" data-theme="carbon-os" aria-label="Chapter 0.3 — Living Sovereign OS">
+      <div class="container">
+        <header class="chapter-head">
+          <span class="mono chapter-marker">/0.3 — LIVING SOVEREIGN OS</span>
+          <h2 class="display">A topology you can<br>click and feed.</h2>
+          <p class="lede">This is not a diagram. It is the live routing architecture — six nodes, one sovereign OS, and a blueprint installer you drop straight into your own AI.</p>
+        </header>
+
+        <div class="os-layout">
+          <div class="os-stage">
+            <div class="os-stage-top">
+              <span class="mono os-legend">LIVE SYSTEM TOPOLOGY</span>
+              <span class="os-legend-right"><span class="live-dot"></span><span class="mono">6 NODES · 20+ SYSTEMS</span></span>
             </div>
-            <div class="console-body">
-              <h4 class="display" id="blueprint-title" style="font-size:1.5rem;margin-bottom:14px;"></h4>
-              <div class="console-meta" id="blueprint-meta"></div>
-              <pre class="console-prompt" id="blueprint-prompt" aria-label="Installer prompt"></pre>
-              <div class="console-check-title">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                What your AI auto-builds
-              </div>
-              <ul class="checklist" id="blueprint-checklist"></ul>
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:22px;flex-wrap:wrap;">
-                <span class="mono" style="font-size:0.62rem;color:var(--slate);">Direct checkout launching soon — reserve priority access now</span>
-                <button type="button" class="btn btn-gold btn-sm" id="blueprint-reserve" data-config data-config-path="diy">Reserve / Get Early Access</button>
-              </div>
+            <svg class="topology" id="topology-svg" role="img" aria-label="Six-node sovereign system topology"></svg>
+            <div class="topology-node-list" id="topology-node-list"></div>
+          </div>
+
+          <aside class="os-inspector" id="topology-inspector" data-mode="inspect">
+            <div class="insp-tabs">
+              <button type="button" class="insp-tab is-active" id="mode-inspect">Node Inspector</button>
+              <button type="button" class="insp-tab" id="mode-sim">Feed To Your AI</button>
+            </div>
+
+            <div class="insp-panel" id="insp-panel-node"></div>
+
+            <div class="insp-panel insp-panel-sim" id="insp-panel-sim">
+              <div class="sim-manual-list" id="sim-manual-list"></div>
+              <button type="button" class="btn btn-invert sim-run" id="sim-run">>> RUN AI INSTALL SIMULATION</button>
+              <div class="sim-console mono" id="sim-console" aria-live="polite"></div>
+              <button type="button" class="btn btn-accent sim-reserve" id="sim-reserve">Reserve This Manual</button>
             </div>
           </aside>
         </div>
-      </div>
-    </section>
 
-    <!-- ============================================================ -->
-    <!-- Process                                                      -->
-    <!-- ============================================================ -->
-    <section class="section" id="process">
-      <div class="container">
-        <header class="section-head" data-reveal>
-          <span class="eyebrow">Guided &amp; Enterprise</span>
-          <h2 class="display">Guided Onboarding &amp; Enterprise Transformation Process</h2>
-          <p class="lede">A disciplined, measurable path from first introduction to a live, hardened, always-on system — with your team enabled to run it.</p>
-        </header>
-
-        <figure class="featured-visual process-visual" data-reveal>
-          <img src="assets/enterprise-observatory.webp" alt="Obsidian Zurich penthouse boardroom overlooking the Alps with a golden network lattice" loading="lazy">
-          <figcaption class="overlay">
-            <div class="featured-caption">
-              <span class="mono">Executive Discovery</span>
-              <h3>We start with your organization, not a slide deck.</h3>
-              <p>Deep executive introduction meetings map your flows, bottlenecks and compliance boundaries before a single line of code is written.</p>
+        <div class="calc-strip" id="calc-strip">
+          <div class="calc-copy">
+            <span class="mono calc-kicker">COST-ROUTING CALCULATOR</span>
+            <h3 class="calc-title">Boss + Specialists routing.<br>Pay for the model the task deserves.</h3>
+            <p class="calc-sub">Route heavy work to a capable model and bulk work to a cheap one. Average realized saving across a live fleet: <span class="mono">-72%</span>.</p>
+          </div>
+          <div class="calc-control">
+            <div class="calc-row">
+              <span class="mono">CURRENT MONTHLY AI SPEND</span>
+              <span class="mono calc-spend" id="cost-spend">$5,000/mo</span>
             </div>
-          </figcaption>
-        </figure>
-
-        <div class="process-steps" id="process-steps"></div>
-
-        <!-- Scope estimator -->
-        <div class="glass-card scope-estimator" data-reveal>
-          <h3>Estimate Your Scope</h3>
-          <p class="scope-lede">Pick your company size and primary goal — we'll point you to the fastest, highest-ROI path.</p>
-          <div class="scope-group">
-            <div class="scope-group-label">Company size</div>
-            <div class="scope-chips" id="scope-sizes"></div>
-          </div>
-          <div class="scope-group">
-            <div class="scope-group-label">Primary goal</div>
-            <div class="scope-chips" id="scope-goals"></div>
-          </div>
-          <div class="scope-result" id="scope-result" aria-live="polite">
-            <span class="mono">Recommended path</span>
-            <h4 id="scope-result-path">Select your size and goal above</h4>
-            <p id="scope-result-text">Once you choose, we'll show you the fastest route to a live sovereign system.</p>
-            <button type="button" class="btn btn-gold btn-sm" id="scope-result-cta" data-config data-config-path="guided">Open Pre-Filled Discovery Brief</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================ -->
-    <!-- Ecosystem                                                    -->
-    <!-- ============================================================ -->
-    <section class="section section-alt" id="ecosystem">
-      <div class="container">
-        <header class="section-head" data-reveal>
-          <span class="eyebrow">Cross-Industry Sovereign Portfolio</span>
-          <h2 class="display">Live Systems, Not Slide Decks</h2>
-          <p class="lede">Real platforms running in production across AI infrastructure, banking, quant markets, luxury and personal intelligence.</p>
-        </header>
-
-        <div class="ecosystem-tabs" id="ecosystem-tabs" role="tablist"></div>
-        <div id="ecosystem-panels"></div>
-      </div>
-    </section>
-
-    <!-- ============================================================ -->
-    <!-- Swiss Banking                                                -->
-    <!-- ============================================================ -->
-    <section class="section" id="banking">
-      <div class="container">
-        <div class="banking-split">
-          <div class="banking-visual" data-reveal="left">
-            <img src="assets/swiss-rails.webp" alt="Monumental Swiss granite financial sanctuary vault atrium with a luminous champagne-gold bridge" loading="lazy">
-          </div>
-          <div class="banking-content" data-reveal="right">
-            <span class="eyebrow">Swiss Financial Infrastructure</span>
-            <h2 class="display">Institutional Rails via Swiss Fiat AG</h2>
-            <p class="lede">Organizations transforming their AI and digital operations can also plug into institutional Swiss financial infrastructure — delivered independently by our regulated Swiss partner.</p>
-            <div class="banking-list">
-              <div class="banking-item">
-                <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span>
-                <div><h4>Multi-Currency Corporate &amp; Private IBANs</h4><p>Hold and transact across currencies from a Swiss-domiciled financial intermediary.</p></div>
-              </div>
-              <div class="banking-item">
-                <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></span>
-                <div><h4>Global FX &amp; Treasury Settlement</h4><p>Institutional foreign exchange and treasury settlement across major currencies.</p></div>
-              </div>
-              <div class="banking-item">
-                <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></span>
-                <div><h4>Corporate Cards &amp; Institutional Digital Asset Rails</h4><p>Cards and institutional crypto rails, delivered under full SRO onboarding.</p></div>
-              </div>
-              <div class="banking-item">
-                <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span>
-                <div><h4>API Tenant &amp; White-Label Fintech Infrastructure</h4><p>Composable banking infrastructure for institutions launching financial products.</p></div>
-              </div>
-              <div class="banking-item">
-                <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/></svg></span>
-                <div><h4>Swiss AML/CFT Compliance &amp; Governance Advisory</h4><p>Anti-money-laundering and counter-terrorist-financing compliance governance.</p></div>
-              </div>
-            </div>
-            <button type="button" class="btn btn-gold" data-config data-config-path="banking">
-              Request Banking &amp; Fintech Intro
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </button>
-            <div class="regulatory-note">
-              <h4>Institutional Separation</h4>
-              <p><strong>Tr4nsform APAC PTE. LTD.</strong> (Singapore, UEN 202604273G) delivers AI transformation, software engineering and sovereign infrastructure. Regulated Swiss financial intermediary services are delivered independently by <strong>Swiss Fiat AG</strong> (Lucerne, Switzerland, CHE-311.324.141), a SO-FIT SRO regulated Swiss financial intermediary, subject to Swiss SRO onboarding and compliance.</p>
+            <input type="range" id="cost-slider" min="500" max="50000" step="500" value="5000" aria-label="Current monthly AI spend">
+            <div class="calc-scale mono"><span>$500</span><span>$50,000</span></div>
+            <div class="calc-results">
+              <div class="calc-result"><span class="mono">MONTHLY SAVINGS</span><span class="calc-val mono" id="cost-monthly">$3,600</span></div>
+              <div class="calc-result"><span class="mono">ANNUAL SAVINGS</span><span class="calc-val mono" id="cost-annual">$43,200</span></div>
+              <div class="calc-result"><span class="mono">PAYBACK TIME</span><span class="calc-val mono calc-payback">&lt; 1 WEEK</span></div>
             </div>
           </div>
         </div>
@@ -290,67 +226,96 @@
     </section>
 
     <!-- ============================================================ -->
-    <!-- Personal                                                     -->
+    <!-- /0.4 — Swiss Banking & Editorial Ledger                      -->
     <!-- ============================================================ -->
-    <section class="section section-alt" id="personal">
+    <section class="chapter banking-chapter" id="0.4" data-chapter="0.4" data-theme="swiss-daylight" aria-label="Chapter 0.4 — Swiss Banking Rails">
       <div class="container">
-        <div class="personal-split">
-          <div class="personal-content" data-reveal="left">
-            <span class="eyebrow">TR4NSFORM Personal</span>
-            <h2 class="display">Precision Systems for Founders &amp; Principals</h2>
-            <p class="lede">Organizational transformation starts with the clarity of its leaders. Quietly separated, deeply personal systems — built to the same sovereign standard.</p>
-            <div class="personal-list">
-              <div class="personal-item">
-                <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg> Rave Mechanics — Human Design &amp; Leadership Dynamics</h4>
-                <p>Astronomically verified mechanics for personal decision-making and co-founder / executive team composites.</p>
-              </div>
-              <div class="personal-item">
-                <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/></svg> Sanctuary — Private Sovereign AI Companion</h4>
-                <p>Encrypted personal memory vault, private knowledge library, and calm reflection away from Big Tech data harvesting.</p>
-              </div>
-              <div class="personal-item">
-                <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg> Personal AI Optimization</h4>
-                <p>Custom 1-on-1 personal AI operating system setup for high-agency principals.</p>
-              </div>
+        <header class="chapter-head">
+          <span class="mono chapter-marker">/0.4 — SWISS BANKING RAILS</span>
+          <h2 class="display">Institutional rails,<br>delivered independently.</h2>
+          <p class="lede">Organizations transforming their AI and digital operations can plug into institutional Swiss financial infrastructure through our regulated partner.</p>
+        </header>
+
+        <div class="swiss-split">
+          <figure class="swiss-visual" data-reveal>
+            <img src="assets/swiss-rails.webp" alt="Dark Swiss granite financial sanctuary vault with a luminous bridge" loading="lazy">
+          </figure>
+          <div class="swiss-content" data-reveal>
+            <span class="mono swiss-kicker">SWISS FIAT AG — LUCERNE</span>
+            <h3 class="swiss-title">Regulated Swiss financial intermediary.</h3>
+            <p class="swiss-lede">SO-FIT SRO regulated. Multi-currency IBANs, global FX, corporate cards, institutional digital assets, and API tenant &amp; white-label fintech infrastructure.</p>
+            <ul class="swiss-list">
+              <li><span class="mono">CHE-311.324.141</span>Swiss commercial registry</li>
+              <li><span class="mono">SO-FIT SRO</span>Regulated financial intermediary</li>
+              <li><span class="mono">swissfiat.com</span>Independent Swiss partner</li>
+            </ul>
+            <div class="swiss-actions">
+              <button type="button" class="btn btn-invert" data-config-open data-config-path="banking">Request Banking &amp; Fintech Intro <span class="arrow">-&gt;</span></button>
             </div>
-            <button type="button" class="btn btn-gold" data-config data-config-path="personal">
-              Explore Personal Optimization
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </button>
           </div>
-          <div class="personal-visual" data-reveal="right">
-            <img src="assets/personal-mechanics.webp" alt="Obsidian and champagne-gold celestial Human Design mandala with a human silhouette halo" loading="lazy">
+        </div>
+
+        <div class="ringfence" data-reveal>
+          <div class="ringfence-bar mono">INSTITUTIONAL SEPARATION</div>
+          <p><strong>Tr4nsform APAC PTE. LTD.</strong> (Singapore, UEN 202604273G) delivers AI transformation, software engineering and sovereign infrastructure. Regulated Swiss financial intermediary services are delivered independently by <strong>Swiss Fiat AG</strong> (Lucerne, Switzerland, CHE-311.324.141), a SO-FIT SRO regulated Swiss financial intermediary, subject to Swiss SRO onboarding and compliance.</p>
+        </div>
+
+        <div class="ledger" id="ledger-block">
+          <div class="ledger-head">
+            <span class="mono ledger-kicker">LIVE PRODUCTION LEDGER — 15 SYSTEMS</span>
+            <div class="ledger-filters" id="ledger-filters"></div>
           </div>
+          <div class="ledger-list" id="ledger"></div>
         </div>
       </div>
     </section>
 
     <!-- ============================================================ -->
-    <!-- FAQ                                                          -->
+    <!-- /0.5 — Personal Mechanics & Configurator                     -->
     <!-- ============================================================ -->
-    <section class="section" id="faq">
+    <section class="chapter personal-chapter" id="0.5" data-chapter="0.5" data-theme="spatial-dark" aria-label="Chapter 0.5 — Personal Mechanics">
       <div class="container">
-        <header class="section-head" data-reveal>
-          <span class="eyebrow">Executive FAQ</span>
-          <h2 class="display">Answers, Before You Ask</h2>
-          <p class="lede">The questions that matter most — privacy, separation, timelines and how the paths fit together.</p>
+        <header class="chapter-head">
+          <span class="mono chapter-marker">/0.5 — PERSONAL MECHANICS</span>
+          <h2 class="display">Clarity for the<br>people who lead.</h2>
+          <p class="lede">Organizational transformation starts with the clarity of its leaders. Quietly separated, deeply personal systems — built to the same sovereign standard.</p>
         </header>
-        <div class="faq-wrap" id="faq-list"></div>
-      </div>
-    </section>
 
-    <!-- ============================================================ -->
-    <!-- Final CTA                                                    -->
-    <!-- ============================================================ -->
-    <section class="section" id="cta">
-      <div class="container">
-        <div class="cta-banner" data-reveal>
-          <span class="eyebrow" style="justify-content:center;">Begin the Transformation</span>
-          <h2 class="display">Ready to Move Beyond Generic AI?</h2>
+        <div class="personal-grid">
+          <figure class="personal-visual" data-reveal>
+            <img src="assets/personal-mechanics.webp" alt="Celestial obsidian and gold Human Design mandala with a human silhouette" loading="lazy">
+            <figcaption class="mono">RAVE MECHANICS — SUB-ARCSECOND HUMAN DESIGN ENGINE</figcaption>
+          </figure>
+          <div class="personal-cards">
+            <article class="personal-card" data-reveal>
+              <span class="mono personal-num">01</span>
+              <h3>Rave Mechanics</h3>
+              <p>Astronomically verified Human Design and executive composites. A sub-arcsecond engine for personal decision-making and co-founder / team dynamics.</p>
+              <button type="button" class="btn btn-ghost" data-config-open data-config-path="personal">Explore Mechanics <span class="arrow">-&gt;</span></button>
+            </article>
+            <article class="personal-card" data-reveal>
+              <span class="mono personal-num">02</span>
+              <h3>Sanctuary</h3>
+              <p>A zero-knowledge, encrypted personal AI companion with a private knowledge library and local voice — away from Big Tech data harvesting.</p>
+              <button type="button" class="btn btn-ghost" data-config-open data-config-path="personal">Explore Sanctuary <span class="arrow">-&gt;</span></button>
+            </article>
+          </div>
+        </div>
+
+        <div class="faq-block">
+          <header class="chapter-head">
+            <span class="mono chapter-marker">EXECUTIVE FAQ</span>
+            <h2 class="display">Answers, before you ask.</h2>
+          </header>
+          <div class="faq-wrap" id="faq-list"></div>
+        </div>
+
+        <div class="final-cta" data-reveal>
+          <h2 class="display">Ready to move beyond generic AI?</h2>
           <p class="lede">Build on sovereign infrastructure you own, run by agents you control, with financial rails that clear in Switzerland.</p>
-          <div class="cta-actions">
-            <button type="button" class="btn btn-gold" data-config data-config-path="diy">Launch Interactive Configurator</button>
-            <a href="#manuals" class="btn btn-ghost">Explore DIY Blueprints</a>
+          <div class="final-actions">
+            <button type="button" class="btn btn-invert" data-config-open data-config-path="diy">Launch the Configurator</button>
+            <button type="button" class="btn btn-ghost" id="open-palette-2">[ CMD+K ] Explore</button>
           </div>
         </div>
       </div>
@@ -358,34 +323,30 @@
 
   </main>
 
-  <!-- ============================================================== -->
+  <!-- ============================================================ -->
   <!-- Footer                                                        -->
-  <!-- ============================================================== -->
+  <!-- ============================================================ -->
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a class="brand" href="#top" aria-label="TR4NSFORM — home">
+          <a class="topbar-brand" href="#0.1" data-scroll="#0.1" aria-label="TR4NSFORM — home">
             <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-              <path d="M16 3.5 L28.5 27" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-              <path d="M16 3.5 L3.5 27" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/>
-              <path d="M16 3.5 V27" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-              <path d="M7 29 H25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-              <circle cx="16" cy="15.2" r="1.5" fill="currentColor"/>
+              <rect x="2" y="2" width="28" height="28" stroke="currentColor" stroke-width="2"/>
+              <path d="M13 9h6v14h-6zM9 13h14v6H9z" fill="currentColor"/>
             </svg>
-            <span class="brand-wordmark">TR<span class="num">4</span>NSFORM</span>
+            <span class="brand-word">TR4NSFORM</span>
           </a>
           <p>Sovereign AI, software engineering and real infrastructure — from always-on private servers to regulated Swiss financial rails.</p>
         </div>
         <div class="footer-col">
-          <h4>Explore</h4>
+          <h4>Chapters</h4>
           <ul>
-            <li><a href="#paths">Three Ways to Transform</a></li>
-            <li><a href="#manuals">DIY AI Blueprint Manuals</a></li>
-            <li><a href="#ecosystem">Cross-Industry Portfolio</a></li>
-            <li><a href="#banking">Swiss Financial Infrastructure</a></li>
-            <li><a href="#personal">Personal Optimization</a></li>
-            <li><a href="#faq">Executive FAQ</a></li>
+            <li><a href="#0.1" data-scroll="#0.1">/0.1 Sovereign Machine</a></li>
+            <li><a href="#0.2" data-scroll="#0.2">/0.2 Swiss Daylight</a></li>
+            <li><a href="#0.3" data-scroll="#0.3">/0.3 Living OS</a></li>
+            <li><a href="#0.4" data-scroll="#0.4">/0.4 Swiss Banking</a></li>
+            <li><a href="#0.5" data-scroll="#0.5">/0.5 Personal Mechanics</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -395,34 +356,36 @@
             12 Marina Boulevard, Marina Bay Financial Centre Tower 3, Singapore 018982<br>
             UEN <span class="mono">202604273G</span>
           </div>
-          <div class="footer-entity" style="margin-top:16px;">
+          <div class="footer-entity">
             <strong>Financial Infrastructure Partner</strong><br>
             Swiss Fiat AG — Lucerne, Switzerland<br>
-            CHE-311.324.141 · SO-FIT SRO regulated Swiss financial intermediary · <a href="https://swissfiat.com" target="_blank" rel="noopener">swissfiat.com</a>
+            <span class="mono">CHE-311.324.141</span> · SO-FIT SRO · <a href="https://swissfiat.com" target="_blank" rel="noopener">swissfiat.com</a>
           </div>
-          <div class="footer-entity" style="margin-top:16px;">
-            <strong>Contact</strong><br>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-entity">
             <a href="mailto:mail@jennitobias.com">mail@jennitobias.com</a>
           </div>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 Tr4nsform APAC PTE. LTD. All rights reserved.</span>
+        <span>&copy; 2026 Tr4nsform APAC PTE. LTD. All rights reserved.</span>
         <span class="mono">Sovereign AI · Singapore · Lucerne</span>
       </div>
     </div>
   </footer>
 
-  <!-- ============================================================== -->
-  <!-- Configurator modal                                             -->
-  <!-- ============================================================== -->
+  <!-- ============================================================ -->
+  <!-- Configurator modal                                            -->
+  <!-- ============================================================ -->
   <div class="configurator" id="configurator" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="configurator-title">
-    <div class="configurator-overlay"></div>
+    <div class="configurator-overlay" data-config-close></div>
     <div class="configurator-dialog">
       <div class="configurator-head">
         <div>
-          <h3 id="configurator-title">Transformation &amp; Access Configurator</h3>
-          <span class="mono" id="configurator-progress-label">Step 1 of 3</span>
+          <span class="mono configurator-kicker">EXECUTIVE BRIEF CONFIGURATOR</span>
+          <h3 id="configurator-title">Direct Executive Configurator</h3>
         </div>
         <button type="button" class="configurator-close" id="configurator-close" aria-label="Close">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
@@ -431,65 +394,46 @@
       <div class="configurator-progress"><div class="fill" id="configurator-progress"></div></div>
 
       <div class="configurator-body">
-        <!-- Step 1 -->
         <div class="config-step" data-config-step="0">
-          <div class="config-step-label">Step 1 · Engagement Path</div>
+          <div class="config-step-label mono">STEP 1 · ENGAGEMENT PATH</div>
           <h4>How do you want to transform?</h4>
           <p class="step-lede">Choose the path that matches where you are right now. You can always upgrade later.</p>
           <div class="config-options" id="configurator-paths" role="radiogroup"></div>
         </div>
-        <!-- Step 2 -->
+
         <div class="config-step" data-config-step="1">
-          <div class="config-step-label">Step 2 · Scope</div>
-          <h4>Focus modules &amp; organization</h4>
+          <div class="config-step-label mono">STEP 2 · SCOPE</div>
+          <h4>Focus modules &amp; organization.</h4>
           <p class="step-lede">Select the modules and context that matter most to your transformation.</p>
-          <div class="config-sub-label">Focus Modules</div>
+          <div class="config-sub-label mono">Focus Modules</div>
           <div class="config-chips" id="configurator-modules" role="group"></div>
-          <div class="config-sub-label">Organization Size</div>
+          <div class="config-sub-label mono">Organization Size</div>
           <div class="config-chips" id="configurator-sizes" role="group"></div>
-          <div class="config-sub-label">Timeline</div>
+          <div class="config-sub-label mono">Timeline</div>
           <div class="config-chips" id="configurator-timelines" role="group"></div>
         </div>
-        <!-- Step 3 -->
+
         <div class="config-step" data-config-step="2">
-          <div class="config-step-label">Step 3 · Contact</div>
+          <div class="config-step-label mono">STEP 3 · CONTACT</div>
           <h4>Where should we send your brief?</h4>
           <p class="step-lede">Submit to generate your Executive Transformation Brief instantly — then email it, copy it, or download it.</p>
           <form id="configurator-form" novalidate>
             <div class="form-grid">
-              <div class="field">
-                <label for="configurator-name">Name</label>
-                <input id="configurator-name" type="text" autocomplete="name" placeholder="Your name">
-              </div>
-              <div class="field">
-                <label for="configurator-email">Email</label>
-                <input id="configurator-email" type="email" autocomplete="email" placeholder="you@company.com" required>
-              </div>
-              <div class="field">
-                <label for="configurator-company">Company</label>
-                <input id="configurator-company" type="text" autocomplete="organization" placeholder="Company name">
-              </div>
-              <div class="field">
-                <label for="configurator-role">Role</label>
-                <input id="configurator-role" type="text" placeholder="Role / title">
-              </div>
-              <div class="field full">
-                <label for="configurator-notes">Notes (optional)</label>
-                <textarea id="configurator-notes" rows="3" placeholder="Anything we should know about your goals, stack, or timeline..."></textarea>
-              </div>
+              <div class="field"><label for="configurator-name">Name</label><input id="configurator-name" type="text" autocomplete="name" placeholder="Your name"></div>
+              <div class="field"><label for="configurator-email">Email</label><input id="configurator-email" type="email" autocomplete="email" placeholder="you@company.com" required></div>
+              <div class="field"><label for="configurator-company">Company</label><input id="configurator-company" type="text" autocomplete="organization" placeholder="Company name"></div>
+              <div class="field"><label for="configurator-role">Role</label><input id="configurator-role" type="text" placeholder="Role / title"></div>
+              <div class="field full"><label for="configurator-notes">Notes (optional)</label><textarea id="configurator-notes" rows="3" placeholder="Anything we should know about your goals, stack, or timeline..."></textarea></div>
             </div>
 
             <div class="config-brief" id="configurator-brief">
-              <div class="config-sub-label" style="margin-top:0;">Your Executive Transformation Brief</div>
+              <div class="config-sub-label mono">Your Executive Transformation Brief</div>
               <div class="brief-actions">
-                <a class="btn btn-gold btn-sm" id="brief-mail" href="#">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-                  Send via Email
-                </a>
+                <a class="btn btn-invert btn-sm" id="brief-mail" href="#"><span>Send via Email</span></a>
                 <button type="button" class="btn btn-ghost btn-sm" id="brief-copy"><span>Copy Brief</span></button>
                 <button type="button" class="btn btn-ghost btn-sm" id="brief-download">Download .txt</button>
               </div>
-              <pre class="brief-body" id="configurator-brief-body"></pre>
+              <pre class="brief-body mono" id="configurator-brief-body"></pre>
             </div>
           </form>
         </div>
@@ -497,12 +441,28 @@
 
       <div class="configurator-foot">
         <span class="mono">ESC to close</span>
-        <div style="display:flex;gap:10px;">
+        <div class="config-foot-actions">
           <button type="button" class="btn btn-ghost btn-sm" data-config-back style="visibility:hidden;">Back</button>
-          <button type="button" class="btn btn-gold btn-sm" data-config-next>Continue</button>
-          <button type="button" class="btn btn-gold btn-sm" id="configurator-submit" style="display:none;">Generate Brief</button>
+          <button type="button" class="btn btn-invert btn-sm" data-config-next>Continue</button>
+          <button type="button" class="btn btn-invert btn-sm" id="configurator-submit" style="display:none;">Generate Brief</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- CMD+K command palette                                         -->
+  <!-- ============================================================ -->
+  <div class="palette" id="palette" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="palette-overlay" data-palette-close></div>
+    <div class="palette-dialog">
+      <div class="palette-input-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="text" id="palette-input" autocomplete="off" placeholder="Search chapters, layers, simulations..." aria-label="Command palette">
+        <span class="mono palette-esc">ESC</span>
+      </div>
+      <div class="palette-results" id="palette-results"></div>
+      <div class="palette-foot mono"><span id="palette-count">0 results</span><span>ENTER select · ARROWS navigate</span></div>
     </div>
   </div>
 

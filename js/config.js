@@ -1,10 +1,9 @@
 /**
- * TR4NSFORM — Site Configuration & Future Integration Hooks
+ * TR4NSFORM v2 — Site Configuration & Future Integration Hooks
  * ------------------------------------------------------------------
- * Every conversion surface on the site routes through this single
- * configuration object. When a payment processor, Cloudflare Worker
- * webhook, or booking link is added later, it plugs in here with
- * ZERO changes to the UI or the configurator logic.
+ * Every conversion surface routes through this single object. When a
+ * payment processor, Cloudflare Worker webhook, or booking link is
+ * added later, it plugs in here with ZERO UI or logic changes.
  */
 
 export const CONFIG = {
@@ -12,13 +11,15 @@ export const CONFIG = {
   brand: "TR4NSFORM",
   domain: "tr4nsform.org",
   year: 2026,
+  edition: "v2",
 
-  // Contact / intake routing
+  // Intake routing
   contact: {
     email: "mail@jennitobias.com",
   },
 
-  // Operating entity (AI, software engineering & sovereign infrastructure)
+  // Operating entity — AI transformation, software engineering &
+  // sovereign infrastructure.
   entity: {
     name: "Tr4nsform APAC PTE. LTD.",
     country: "Singapore",
@@ -26,7 +27,7 @@ export const CONFIG = {
     address: "12 Marina Boulevard, Marina Bay Financial Centre Tower 3, Singapore 018982",
   },
 
-  // Regulated Swiss financial infrastructure partner (independent)
+  // Regulated Swiss financial infrastructure partner (independent).
   banking: {
     name: "Swiss Fiat AG",
     country: "Lucerne, Switzerland",
