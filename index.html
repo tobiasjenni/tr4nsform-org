@@ -17,12 +17,12 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Tr4nsform: Own the AI that runs your business.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self' mailto:; base-uri 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; form-action 'self'; base-uri 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=3.1">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css?v=3.1">
+  <link rel="stylesheet" href="css/site.css?v=3.2">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -754,7 +754,8 @@
           <p class="brief-direct">Prefer to write directly? <a href="mailto:tobias@tr4nsform.me">tobias@tr4nsform.me</a></p>
         </div>
 
-        <form class="brief-form" id="brief-form" action="mailto:tobias@tr4nsform.me" method="post" enctype="text/plain" novalidate>
+        <form class="brief-form" id="brief-form" novalidate>
+          <noscript><p class="form-error">This form needs JavaScript. Please write to tobias@tr4nsform.me directly.</p></noscript>
           <fieldset class="field-group">
             <legend>What are you looking for?</legend>
             <div class="choice-list">
@@ -870,10 +871,10 @@
     </div>
     <div class="wrap footer-bottom">
       <span>&copy; 2026 Tr4nsform APAC PTE. LTD. All rights reserved.</span>
-      <span>This site sets no cookies and loads no trackers or third-party scripts. The brief form runs in your browser and sends nothing until you send the email yourself.</span>
+      <span>This site sets no cookies. Visits are counted with Cloudflare Web Analytics, which works without cookies or cross-site tracking. The brief form runs in your browser and sends nothing until you send the email yourself.</span>
     </div>
   </footer>
 
-  <script src="js/site.js?v=3.1" defer></script>
+  <script src="js/site.js?v=3.2" defer></script>
 </body>
 </html>

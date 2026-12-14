@@ -7,8 +7,8 @@ A single-page pitch on one calm, light surface. No animations, no framework, no 
 ## Stack
 
 - Plain HTML, CSS and a small vanilla JavaScript file. No npm, no bundler.
-- No cookies, trackers or third-party requests. Fonts (Geist, SIL OFL) are self-hosted in `assets/fonts`.
-- A Content-Security-Policy meta tag in `index.html` only allows same-origin resources. If you set `webhookUrl`, add its origin to `connect-src`.
+- No cookies. Fonts (Geist, SIL OFL) are self-hosted in `assets/fonts`. The only third-party request is the cookieless Cloudflare Web Analytics beacon that Cloudflare adds at the edge.
+- A Content-Security-Policy meta tag in `index.html` only allows same-origin resources plus that beacon. If you set `webhookUrl`, add its origin to `connect-src`.
 - All content lives in `index.html` and is readable without JavaScript.
 - Deployed on GitHub Pages (see `CNAME`). A push to `main` goes live at `tr4nsform.org`.
 
