@@ -1,47 +1,49 @@
-# TR4NSFORM
+# Tr4nsform
 
-**Sovereign AI & Real Infrastructure** — flagship website for [tr4nsform.org](https://tr4nsform.org).
+Website for [tr4nsform.org](https://tr4nsform.org): private AI systems, software engineering and infrastructure.
 
-A five-chapter hybrid flagship: an exploded 3D sovereign machine, a sunlit Swiss architectural monolith, a living sovereign OS with a blueprint installer and cost-routing calculator, a Swiss banking editorial ledger, and personal mechanics with a direct executive configurator.
-
----
+A single-page pitch on one calm, light surface. No animations, no framework, no build step.
 
 ## Stack
 
-- **Zero build step** — semantic HTML5, modular CSS, and ES-module JavaScript. No npm, no bundler.
-- **Three.js** via `<script type="importmap">` (CDN), with an automatic 2D isometric Canvas fallback if WebGL or the CDN is blocked.
-- **Deploy** — GitHub Pages (see `CNAME`). Push to `main` to go live instantly at `tr4nsform.org`.
+- Plain HTML, CSS and a small vanilla JavaScript file. No npm, no bundler.
+- No cookies, trackers or third-party requests. Fonts (Geist, SIL OFL) are self-hosted in `assets/fonts`.
+- A Content-Security-Policy meta tag in `index.html` only allows same-origin resources. If you set `webhookUrl`, add its origin to `connect-src`.
+- All content lives in `index.html` and is readable without JavaScript.
+- Deployed on GitHub Pages (see `CNAME`). A push to `main` goes live at `tr4nsform.org`.
 
 ```
-index.html            — semantic document & 5-chapter shell
-css/styles.css        — Swiss / Spatial / Carbon token architecture
-js/config.js          — brand, entities & future integration hooks
-js/data.js            — layers, paths, manuals, topology, systems, FAQ
-js/audio.js           — zero-KB procedural Web Audio micro-tactility
-js/machine3d.js       — Three.js 5-layer machine + 2D canvas fallback
-js/topology.js        — living OS topology, installer simulator, calculator
-js/app.js             — theme morphing, ledger, palette, configurator
-assets/               — bespoke media (imagery, favicon)
+index.html        page content and structure
+css/site.css      design tokens, layout, responsive rules
+js/site.js        menu, tabs, calculator, systems filter, brief form
+404.html          not-found page
+assets/           favicon, touch icon, social preview image, self-hosted fonts
 ```
 
-## Chapters
+## Page structure
 
-| | | |
-|---|---|---|
-| `/0.1` | spatial-dark | Exploded 3D Sovereign Machine (Three.js) |
-| `/0.2` | swiss-daylight | Sunlit Swiss Architectural Monolith |
-| `/0.3` | carbon-os | The Living Sovereign OS |
-| `/0.4` | swiss-daylight | Swiss Banking & Editorial Ledger |
-| `/0.5` | spatial-dark | Personal Mechanics & Configurator |
+| Section | Purpose |
+|---|---|
+| Hero | The offer in one sentence, the five layers a client ends up owning, four proof numbers |
+| Why Tr4nsform | The usual approach compared with ours |
+| What we build | Four building blocks, each with scope, setup time and a blueprint preview |
+| Security | Six safeguards that are part of every build |
+| How to start | DIY Blueprints, Guided Setup, Enterprise Transformation |
+| Model routing | Savings calculator |
+| Live systems | 15 production systems, filterable by field |
+| Swiss banking | Swiss Fiat AG as independent financial partner |
+| For founders and principals | Rave Mechanics and Sanctuary |
+| FAQ | Six questions |
+| Start your brief | Form that composes an email to the intake address |
 
 ## Entities
 
 | | |
 |---|---|
-| **Operating entity** | Tr4nsform APAC PTE. LTD. — Singapore · UEN `202604273G` · 12 Marina Boulevard, Marina Bay Financial Centre Tower 3, Singapore 018982 |
-| **Financial infrastructure partner** | Swiss Fiat AG — Lucerne, Switzerland · `CHE-311.324.141` · SO-FIT SRO regulated Swiss financial intermediary |
+| **Operating entity** | Tr4nsform APAC PTE. LTD., Singapore · UEN `202604273G` · 12 Marina Boulevard, Marina Bay Financial Centre Tower 3, Singapore 018982 |
+| **Financial partner** | Swiss Fiat AG, Lucerne, Switzerland · `CHE-311.324.141` · SO-FIT SRO regulated Swiss financial intermediary |
 
-AI transformation, software engineering and sovereign infrastructure are delivered by **Tr4nsform APAC PTE. LTD.** Regulated Swiss financial intermediary services are delivered independently by **Swiss Fiat AG**, subject to Swiss SRO onboarding and compliance.
+AI transformation, software engineering and infrastructure are delivered by **Tr4nsform APAC PTE. LTD.** Regulated financial services are delivered independently by **Swiss Fiat AG**, subject to Swiss SRO onboarding and compliance.
 
 ## Local development
 
@@ -50,16 +52,13 @@ python -m http.server 8791
 # open http://localhost:8791
 ```
 
-There is no build or install step. Edit the files and refresh.
-
 ## Integration hooks
 
-All conversion surfaces route through `js/config.js` (`window.TR4NSFORM_CONFIG`):
+`CONFIG` at the top of `js/site.js` (also exposed as `window.TR4NSFORM_CONFIG`):
 
-- `contact.email` — intake routing (currently `mail@jennitobias.com`)
-- `webhookUrl` — when set, the configurator POSTs the brief as JSON
-- `paymentLinks` — per-manual checkout links
-- `bookingUrl` — discovery/booking link
+- `email`: intake address the brief form writes to
+- `webhookUrl`: when set, the brief is also sent there as JSON
+- `savingRate`: share of AI spend the calculator treats as saved
 
 ---
 
