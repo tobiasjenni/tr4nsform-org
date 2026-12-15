@@ -24,7 +24,7 @@
   <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/img/hero-bg.webp" type="image/webp">
   <link rel="preload" as="image" href="assets/img/hero-fg.webp" type="image/webp">
-  <link rel="stylesheet" href="css/site.css?v=5.0">
+  <link rel="stylesheet" href="css/site.css?v=6.0">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -51,6 +51,7 @@
       <a class="brand" href="#top" aria-label="Tr4nsform, back to top">TR<span>4</span>NSFORM</a>
       <nav class="nav" id="site-nav" aria-label="Primary">
         <a href="#build">What we build</a>
+        <a href="#savings">Savings</a>
         <a href="#security">Security</a>
         <a href="#paths">How to start</a>
         <a href="#industries">Industries</a>
@@ -58,7 +59,7 @@
         <a href="#faq">FAQ</a>
         <a class="nav-cta" href="#brief">Start your brief</a>
       </nav>
-      <a class="btn btn-primary btn-sm header-cta" href="#brief">Start your brief</a>
+      <a class="btn btn-primary btn-sm header-cta" href="#brief"><span class="cta-full">Start your brief</span><span class="cta-short" aria-hidden="true">Brief</span></a>
       <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
     </div>
   </header>
@@ -72,10 +73,10 @@
         <div class="hero-copy">
           <p class="eyebrow">AI systems · Software engineering · Infrastructure</p>
           <h1>Own the AI that runs your business.</h1>
-          <p class="lede">Tr4nsform designs, builds and operates private AI systems: persistent memory, autonomous agents, always-on servers and the platforms on top. Everything runs on infrastructure you control, with no vendor lock-in.</p>
+          <p class="lede">Private AI that remembers your business, runs 24/7 on servers you own, and cuts model spend by 65–80% — built and handed over with zero vendor lock-in.</p>
           <div class="actions">
             <a class="btn btn-primary" href="#brief">Start your brief</a>
-            <a class="btn btn-secondary" href="#industries">Explore industries</a>
+            <a class="btn btn-secondary" href="#savings">Calculate your AI savings</a>
           </div>
           <p class="hero-note">Tr4nsform APAC PTE. LTD., Singapore. Regulated banking through our independent partner Swiss Fiat AG, Lucerne.</p>
         </div>
@@ -87,29 +88,44 @@
           </figcaption>
           <ol class="stack-list">
             <li>
-              <span class="stack-num">01</span>
-              <div class="stack-text"><strong>AI workspace</strong><span>Memory, agents and connected tools</span></div>
-              <span class="stack-fact">Remembers your business</span>
+              <a class="stack-link" href="#build" data-select-tab="tab-workstation">
+                <span class="stack-num">01</span>
+                <div class="stack-text"><strong>AI workspace</strong><span>Memory, agents and connected tools</span></div>
+                <span class="stack-fact">Remembers your business</span>
+                <span class="stack-arrow" aria-hidden="true">→</span>
+              </a>
             </li>
             <li>
-              <span class="stack-num">02</span>
-              <div class="stack-text"><strong>Model routing</strong><span>The right model for every task</span></div>
-              <span class="stack-fact">65–80% lower spend</span>
+              <a class="stack-link" href="#savings">
+                <span class="stack-num">02</span>
+                <div class="stack-text"><strong>Model routing</strong><span>The right model for every task</span></div>
+                <span class="stack-fact">65–80% lower spend</span>
+                <span class="stack-arrow" aria-hidden="true">→</span>
+              </a>
             </li>
             <li>
-              <span class="stack-num">03</span>
-              <div class="stack-text"><strong>Private servers</strong><span>Hardened, monitored, backed up</span></div>
-              <span class="stack-fact">Always on, 24/7</span>
+              <a class="stack-link" href="#build" data-select-tab="tab-vps">
+                <span class="stack-num">03</span>
+                <div class="stack-text"><strong>Private servers</strong><span>Hardened, monitored, backed up</span></div>
+                <span class="stack-fact">Always on, 24/7</span>
+                <span class="stack-arrow" aria-hidden="true">→</span>
+              </a>
             </li>
             <li>
-              <span class="stack-num">04</span>
-              <div class="stack-text"><strong>Your platforms</strong><span>CRM, dashboards and products</span></div>
-              <span class="stack-fact">Live in production</span>
+              <a class="stack-link" href="#industries">
+                <span class="stack-num">04</span>
+                <div class="stack-text"><strong>Your platforms</strong><span>CRM, dashboards and products</span></div>
+                <span class="stack-fact">Live in production</span>
+                <span class="stack-arrow" aria-hidden="true">→</span>
+              </a>
             </li>
             <li class="stack-partner">
-              <span class="stack-num">05</span>
-              <div class="stack-text"><strong>Swiss banking</strong><span>IBANs, FX and cards via Swiss Fiat AG</span></div>
-              <span class="stack-fact">Optional, via partner</span>
+              <a class="stack-link" href="#banking">
+                <span class="stack-num">05</span>
+                <div class="stack-text"><strong>Swiss banking</strong><span>IBANs, FX and cards via Swiss Fiat AG</span></div>
+                <span class="stack-fact">Optional, via partner</span>
+                <span class="stack-arrow" aria-hidden="true">→</span>
+              </a>
             </li>
           </ol>
         </figure>
@@ -117,7 +133,7 @@
         <figure class="editorial-plate hero-plate" data-reveal>
           <div class="plate-frame plate-depth" data-depth="hero" data-depth-scroll="16" data-depth-tilt="14" data-water-bg="assets/img/hero-bg.webp" data-water-mask="assets/img/hero-water-mask.webp" data-water-amp="0.0036" data-water-speed="0.72" data-water-glint="0.055">
             <div class="depth-plane depth-bg-plane">
-              <img class="depth-img" src="assets/img/hero-bg.webp" width="1344" height="756" fetchpriority="high" decoding="async" alt="Minimalist Swiss limestone lakeside pavilion framing snow-dusted Alps and a calm alpine lake at dawn">
+              <img class="depth-img" src="assets/img/hero-bg.webp" width="1344" height="756" fetchpriority="high" decoding="async" alt="Private Swiss executive AI studio with a matte-black workstation display showing an emerald agent network, a local sovereign compute cube on a Jura limestone desk, and snow-dusted Swiss Alps over a calm alpine lake at dawn">
               <canvas class="depth-water" width="1008" height="567" aria-hidden="true"></canvas>
               <div class="depth-mist depth-mist-hero" aria-hidden="true"></div>
             </div>
@@ -125,7 +141,7 @@
               <img class="depth-img" src="assets/img/hero-fg.webp" width="1344" height="756" fetchpriority="high" decoding="async" alt="">
             </div>
           </div>
-          <figcaption class="plate-caption"><span>Fig. 01</span><span>Sovereign architecture — private AI workspace, routed models, hardened servers, and Swiss financial rails.</span></figcaption>
+          <figcaption class="plate-caption"><span>Fig. 01</span><span>Sovereign AI studio — persistent workspace, local compute, routed models, and hardened infrastructure.</span></figcaption>
         </figure>
       </div>
 
@@ -236,10 +252,13 @@
                     <li>Zero-secret discipline and vault rules</li>
                     <li>Live email, GitHub, Cloudflare and browser integrations</li>
                   </ul>
-                  <a class="btn btn-primary btn-sm" href="#brief" data-path="diy" data-module="Sovereign AI Workstation">Reserve this blueprint</a>
+                  <div class="panel-actions">
+                    <a class="btn btn-primary btn-sm" href="#brief" data-path="diy" data-module="Sovereign AI Workstation">Reserve DIY blueprint</a>
+                    <a class="text-link" href="#brief" data-path="guided" data-module="Sovereign AI Workstation">Or set it up with us</a>
+                  </div>
                 </div>
                 <div class="blueprint">
-                  <div class="blueprint-head"><span>PROMPT_INSTALLER.md</span><span>Blueprint preview</span></div>
+                  <div class="blueprint-head"><span>PROMPT_INSTALLER.md</span><button type="button" class="bp-copy" aria-label="Copy blueprint preview">Copy preview</button></div>
                   <div class="blueprint-body">
                     <p class="bp-title"># Sovereign AI Workstation — Installer</p>
                     <p>You are building a personal sovereign AI operating system.</p>
@@ -275,10 +294,13 @@
                     <li>Fail2Ban and encrypted off-server backups</li>
                     <li>Telegram command bot and health telemetry</li>
                   </ul>
-                  <a class="btn btn-primary btn-sm" href="#brief" data-path="diy" data-module="Always-On Cloud &amp; VPS">Reserve this blueprint</a>
+                  <div class="panel-actions">
+                    <a class="btn btn-primary btn-sm" href="#brief" data-path="diy" data-module="Always-On Cloud &amp; VPS">Reserve DIY blueprint</a>
+                    <a class="text-link" href="#brief" data-path="guided" data-module="Always-On Cloud &amp; VPS">Or set it up with us</a>
+                  </div>
                 </div>
                 <div class="blueprint">
-                  <div class="blueprint-head"><span>PROMPT_INSTALLER.md</span><span>Blueprint preview</span></div>
+                  <div class="blueprint-head"><span>PROMPT_INSTALLER.md</span><button type="button" class="bp-copy" aria-label="Copy blueprint preview">Copy preview</button></div>
                   <div class="blueprint-body">
                     <p class="bp-title"># Always-On Cloud &amp; VPS — Installer</p>
                     <p>You are provisioning a hardened sovereign server.</p>
@@ -315,10 +337,13 @@
                     <li>Bi-directional encrypted vault sync</li>
                     <li>KeePassXC and BitLocker architecture</li>
                   </ul>
-                  <a class="btn btn-primary btn-sm" href="#brief" data-path="diy" data-module="Private Brain &amp; Sentinel">Reserve this blueprint</a>
+                  <div class="panel-actions">
+                    <a class="btn btn-primary btn-sm" href="#brief" data-path="diy" data-module="Private Brain &amp; Sentinel">Reserve DIY blueprint</a>
+                    <a class="text-link" href="#brief" data-path="guided" data-module="Private Brain &amp; Sentinel">Or set it up with us</a>
+                  </div>
                 </div>
                 <div class="blueprint">
-                  <div class="blueprint-head"><span>PROMPT_INSTALLER.md</span><span>Blueprint preview</span></div>
+                  <div class="blueprint-head"><span>PROMPT_INSTALLER.md</span><button type="button" class="bp-copy" aria-label="Copy blueprint preview">Copy preview</button></div>
                   <div class="blueprint-body">
                     <p class="bp-title"># Private Brain &amp; Security Sentinel — Installer</p>
                     <p>You are hardening a personal endpoint and private memory.</p>
@@ -354,10 +379,13 @@
                     <li>Cloudflare Worker intake webhooks</li>
                     <li>Live command CRM dashboard</li>
                   </ul>
-                  <a class="btn btn-primary btn-sm" href="#brief" data-path="diy" data-module="AI Growth &amp; CRM">Reserve this blueprint</a>
+                  <div class="panel-actions">
+                    <a class="btn btn-primary btn-sm" href="#brief" data-path="diy" data-module="AI Growth &amp; CRM">Reserve DIY blueprint</a>
+                    <a class="text-link" href="#brief" data-path="guided" data-module="AI Growth &amp; CRM">Or set it up with us</a>
+                  </div>
                 </div>
                 <div class="blueprint">
-                  <div class="blueprint-head"><span>PROMPT_INSTALLER.md</span><span>Blueprint preview</span></div>
+                  <div class="blueprint-head"><span>PROMPT_INSTALLER.md</span><button type="button" class="bp-copy" aria-label="Copy blueprint preview">Copy preview</button></div>
                   <div class="blueprint-body">
                     <p class="bp-title"># AI Growth &amp; Automated CRM — Installer</p>
                     <p>You are building an automated B2B growth engine.</p>
@@ -374,115 +402,6 @@
               </div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Security -->
-    <section class="section section-surface" id="security">
-      <div class="wrap">
-        <header class="section-head" data-reveal>
-          <p class="eyebrow">Security and control</p>
-          <h2>Safeguards that ship with every build.</h2>
-          <p>An AI system that can act for you has to be safe by design. These rules are part of every blueprint and every engagement, not optional extras.</p>
-        </header>
-        <figure class="editorial-plate security-plate" data-reveal>
-          <div class="plate-frame plate-depth" data-depth="security" data-depth-scroll="16" data-depth-tilt="16">
-            <div class="depth-plane depth-bg-plane">
-              <img class="depth-img" src="assets/img/security-bg.webp" width="1493" height="640" loading="lazy" decoding="async" alt="Monolithic sunlit Swiss limestone colonnade and deep forest-emerald architectural glass sanctuary">
-              <div class="depth-light-sweep" aria-hidden="true"></div>
-            </div>
-            <div class="depth-plane depth-fg-plane">
-              <img class="depth-img" src="assets/img/security-fg.webp" width="1493" height="640" loading="lazy" decoding="async" alt="">
-            </div>
-          </div>
-          <figcaption class="plate-caption"><span>Fig. 02</span><span>Hardened by design — private perimeter, encrypted vaults, zero vendor exposure.</span></figcaption>
-        </figure>
-        <ol class="guards" data-stagger>
-          <li data-reveal>
-            <h3>You approve before anything is sent</h3>
-            <p>Emails, replies and every other outbound action wait for your explicit approval. The system prepares, you decide.</p>
-          </li>
-          <li data-reveal>
-            <h3>No secrets in prompts or memory</h3>
-            <p>Keys and tokens stay in a password manager or in system environment variables, and a secret scanner checks every sync.</p>
-          </li>
-          <li data-reveal>
-            <h3>Hardened from the first day</h3>
-            <p>Key-only SSH, a firewall, non-root containers, automatic TLS and Fail2Ban are the baseline, not an upgrade.</p>
-          </li>
-          <li data-reveal>
-            <h3>Encrypted backups, tested restores</h3>
-            <p>Backups are encrypted and leave the server every night. A restore is verified before the setup counts as done.</p>
-          </li>
-          <li data-reveal>
-            <h3>Watched around the clock</h3>
-            <p>Health checks every 60 seconds, a TLS-expiry watchdog and an alert on your phone when something needs attention.</p>
-          </li>
-          <li data-reveal>
-            <h3>Documented and yours to keep</h3>
-            <p>Everything runs on your own accounts and hardware and comes with documentation. You can operate it without us.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- Paths -->
-    <section class="section" id="paths">
-      <div class="wrap">
-        <header class="section-head" data-reveal>
-          <p class="eyebrow">How to start</p>
-          <h2>Three ways to work with us. Pick your level of involvement.</h2>
-          <p>The paths are a ladder, not a fork. Start with a blueprint, add a guided session later, or hand us the whole project. Whatever you build stays yours.</p>
-        </header>
-
-        <div class="paths" data-stagger>
-          <article class="path" data-reveal>
-            <p class="path-kicker">Do it yourself</p>
-            <h3>DIY Blueprints</h3>
-            <p class="path-time"><strong>2–6 hours</strong> to your first live system</p>
-            <p>Structured setup manuals written to be handed directly to your AI agent. It reads the blueprint and builds the system on your own hardware.</p>
-            <ul class="checks">
-              <li>Feed-ready prompt installers</li>
-              <li>Runs on your own stack, no lock-in</li>
-              <li>Four blueprints available</li>
-            </ul>
-            <a class="btn btn-secondary" href="#brief" data-path="diy">Reserve a blueprint</a>
-          </article>
-          <article class="path" data-reveal>
-            <p class="path-kicker">Done with you</p>
-            <h3>Guided Setup</h3>
-            <p class="path-time"><strong>Within days</strong> to a hardened, always-on setup</p>
-            <p>A guided onboarding followed by a live one-on-one engineering session. You leave with a working AI operating system tailored to how you work.</p>
-            <ul class="checks">
-              <li>One-on-one engineering session</li>
-              <li>Hardened and live at handover</li>
-              <li>Tailored to your existing tools</li>
-            </ul>
-            <a class="btn btn-primary" href="#brief" data-path="guided">Start guided setup</a>
-          </article>
-          <article class="path" data-reveal>
-            <p class="path-kicker">Done for you</p>
-            <h3>Enterprise Transformation</h3>
-            <p class="path-time"><strong>Two weeks</strong> to a concrete blueprint with measurable ROI</p>
-            <p>For organizations with a broader scope. We start with executive introduction meetings, then architect, deploy and optimize the whole system.</p>
-            <ul class="checks">
-              <li>Executive discovery first</li>
-              <li>Custom agents, infrastructure and platforms</li>
-              <li>Financial rails through our Swiss partner</li>
-            </ul>
-            <a class="btn btn-secondary" href="#brief" data-path="enterprise">Schedule an introduction</a>
-          </article>
-        </div>
-
-        <div class="process">
-          <h3>Every engagement follows the same four steps</h3>
-          <ol data-stagger>
-            <li data-reveal><strong>Brief</strong><span>You describe your situation, your tools and your goals.</span></li>
-            <li data-reveal><strong>Blueprint</strong><span>We agree on the building blocks, the path and the scope.</span></li>
-            <li data-reveal><strong>Build</strong><span>Your AI agent or our engineers build it on your infrastructure.</span></li>
-            <li data-reveal><strong>Verify and hand over</strong><span>Each layer is checked against a verification list and handed to you, documented.</span></li>
-          </ol>
         </div>
       </div>
     </section>
@@ -543,8 +462,137 @@
                 <span><span class="calc-bar-key calc-bar-key-save" aria-hidden="true"></span>Saved via routing · 72%</span>
               </div>
             </div>
+            <a class="btn btn-light calc-cta" id="calc-cta" href="#brief">Capture this $43,200/yr saving →</a>
             <p class="calc-note">Estimate based on the 72% average saving across our own fleet. Your result depends on your workload.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security -->
+    <section class="section" id="security">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">Security and control</p>
+          <h2>Safeguards that ship with every build.</h2>
+          <p>An AI system that can act for you has to be safe by design. These rules are part of every blueprint and every engagement, not optional extras.</p>
+        </header>
+        <figure class="editorial-plate security-plate" data-reveal>
+          <div class="plate-frame plate-depth" data-depth="security" data-depth-scroll="16" data-depth-tilt="16">
+            <div class="depth-plane depth-bg-plane">
+              <img class="depth-img" src="assets/img/security-bg.webp" width="1493" height="640" loading="lazy" decoding="async" alt="Monolithic sunlit Swiss limestone colonnade and deep forest-emerald architectural glass sanctuary">
+              <div class="depth-light-sweep" aria-hidden="true"></div>
+            </div>
+            <div class="depth-plane depth-fg-plane">
+              <img class="depth-img" src="assets/img/security-fg.webp" width="1493" height="640" loading="lazy" decoding="async" alt="">
+            </div>
+          </div>
+          <figcaption class="plate-caption"><span>Fig. 02</span><span>Hardened by design — private perimeter, encrypted vaults, zero vendor exposure.</span></figcaption>
+        </figure>
+        <ol class="guards" data-stagger>
+          <li data-reveal>
+            <h3>You approve before anything is sent</h3>
+            <p>Emails, replies and every other outbound action wait for your explicit approval. The system prepares, you decide.</p>
+          </li>
+          <li data-reveal>
+            <h3>No secrets in prompts or memory</h3>
+            <p>Keys and tokens stay in a password manager or in system environment variables, and a secret scanner checks every sync.</p>
+          </li>
+          <li data-reveal>
+            <h3>Hardened from the first day</h3>
+            <p>Key-only SSH, a firewall, non-root containers, automatic TLS and Fail2Ban are the baseline, not an upgrade.</p>
+          </li>
+          <li data-reveal>
+            <h3>Encrypted backups, tested restores</h3>
+            <p>Backups are encrypted and leave the server every night. A restore is verified before the setup counts as done.</p>
+          </li>
+          <li data-reveal>
+            <h3>Watched around the clock</h3>
+            <p>Health checks every 60 seconds, a TLS-expiry watchdog and an alert on your phone when something needs attention.</p>
+          </li>
+          <li data-reveal>
+            <h3>Documented and yours to keep</h3>
+            <p>Everything runs on your own accounts and hardware and comes with documentation. You can operate it without us.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Paths -->
+    <section class="section section-surface" id="paths">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">How to start</p>
+          <h2>Three ways to work with us. Pick your level of involvement.</h2>
+          <p>The paths are a ladder, not a fork. Start with a blueprint, add a guided session later, or hand us the whole project. Whatever you build stays yours.</p>
+        </header>
+
+        <div class="path-finder" role="group" aria-label="Find your starting point" data-reveal>
+          <span class="path-finder-label">Start where you are:</span>
+          <div class="path-finder-pills">
+            <button type="button" class="finder-pill" data-recommend="diy" aria-pressed="false">I build with AI agents myself</button>
+            <button type="button" class="finder-pill is-active" data-recommend="guided" aria-pressed="true">Build &amp; harden it with me</button>
+            <button type="button" class="finder-pill" data-recommend="enterprise" aria-pressed="false">Transform my company</button>
+            <button type="button" class="finder-pill" data-recommend="banking" aria-pressed="false">I need Swiss banking rails</button>
+          </div>
+        </div>
+
+        <div class="paths" data-stagger>
+          <article class="path" data-path-card="diy" data-reveal>
+            <div class="path-top">
+              <p class="path-kicker">Do it yourself</p>
+              <span class="path-badge" aria-hidden="true">Recommended</span>
+            </div>
+            <h3>DIY Blueprints</h3>
+            <p class="path-time"><strong>2–6 hours</strong> to your first live system</p>
+            <p>Structured setup manuals written to be handed directly to your AI agent. It reads the blueprint and builds the system on your own hardware.</p>
+            <ul class="checks">
+              <li>Feed-ready prompt installers</li>
+              <li>Runs on your own stack, no lock-in</li>
+              <li>Four blueprints available</li>
+            </ul>
+            <a class="btn btn-secondary" href="#brief" data-path="diy">Reserve a blueprint</a>
+          </article>
+          <article class="path is-recommended" data-path-card="guided" data-reveal>
+            <div class="path-top">
+              <p class="path-kicker">Done with you</p>
+              <span class="path-badge" aria-hidden="true">Recommended</span>
+            </div>
+            <h3>Guided Setup</h3>
+            <p class="path-time"><strong>Within days</strong> to a hardened, always-on setup</p>
+            <p>A guided onboarding followed by a live one-on-one engineering session. You leave with a working AI operating system tailored to how you work.</p>
+            <ul class="checks">
+              <li>One-on-one engineering session</li>
+              <li>Hardened and live at handover</li>
+              <li>Tailored to your existing tools</li>
+            </ul>
+            <a class="btn btn-primary" href="#brief" data-path="guided">Start guided setup</a>
+          </article>
+          <article class="path" data-path-card="enterprise" data-reveal>
+            <div class="path-top">
+              <p class="path-kicker">Done for you</p>
+              <span class="path-badge" aria-hidden="true">Recommended</span>
+            </div>
+            <h3>Enterprise Transformation</h3>
+            <p class="path-time"><strong>Two weeks</strong> to a concrete blueprint with measurable ROI</p>
+            <p>For organizations with a broader scope. We start with executive introduction meetings, then architect, deploy and optimize the whole system.</p>
+            <ul class="checks">
+              <li>Executive discovery first</li>
+              <li>Custom agents, infrastructure and platforms</li>
+              <li>Financial rails through our Swiss partner</li>
+            </ul>
+            <a class="btn btn-secondary" href="#brief" data-path="enterprise">Schedule an introduction</a>
+          </article>
+        </div>
+
+        <div class="process">
+          <h3>Every engagement follows the same four steps</h3>
+          <ol data-stagger>
+            <li data-reveal><strong>Brief</strong><span>You describe your situation, your tools and your goals.</span></li>
+            <li data-reveal><strong>Blueprint</strong><span>We agree on the building blocks, the path and the scope.</span></li>
+            <li data-reveal><strong>Build</strong><span>Your AI agent or our engineers build it on your infrastructure.</span></li>
+            <li data-reveal><strong>Verify and hand over</strong><span>Each layer is checked against a verification list and handed to you, documented.</span></li>
+          </ol>
         </div>
       </div>
     </section>
@@ -560,7 +608,7 @@
 
         <dl class="highlights" data-stagger>
           <div data-reveal>
-            <dt>600+</dt>
+            <dt>1,700+</dt>
             <dd>live-verified institutional prospects qualified across North America and the UK<span>Data &amp; B2B Growth</span></dd>
           </div>
           <div data-reveal>
@@ -589,6 +637,7 @@
               <p>A live command center watching every server, site and agent from one console — 60-second health probes, TLS-expiry watchdogs and fleet-wide telemetry.</p>
               <ul><li>100/100 telemetry</li><li>60s health probes</li><li>TLS-expiry watchdog</li></ul>
               <p class="sys-stack">Python · FastAPI · Traefik · SQLite</p>
+              <p class="sys-cta"><a class="text-link" href="#brief" data-path="enterprise" data-system="Multi-Server Command &amp; Fleet Telemetry">Discuss a similar build</a></p>
             </div>
           </details>
           <details class="sys" data-group="ai-cloud">
@@ -597,6 +646,7 @@
               <p>A security agent that never sleeps — USB, process and autostart detection with auto-block, plus bi-directional, secret-scanned encrypted memory sync.</p>
               <ul><li>USB &amp; process watch</li><li>Auto-block ≥0.90</li><li>Encrypted sync</li></ul>
               <p class="sys-stack">Python · Windows services · KeePassXC · BitLocker</p>
+              <p class="sys-cta"><a class="text-link" href="#brief" data-path="enterprise" data-system="Always-On Endpoint Defense &amp; Encrypted Memory">Discuss a similar build</a></p>
             </div>
           </details>
           <details class="sys" data-group="banking-fintech">
@@ -605,7 +655,7 @@
               <p>Corporate and private IBANs, treasury settlement, cards, and API tenant and white-label fintech infrastructure, delivered independently under Swiss SRO onboarding and compliance.</p>
               <ul><li>Multi-currency IBANs</li><li>Global FX &amp; cards</li><li>AML/CFT governance</li></ul>
               <p class="sys-stack">IBANs · FX · Cards · Digital assets · White-label</p>
-              <p><a class="text-link text-link-out" href="https://swissfiat.com" target="_blank" rel="noopener">Visit swissfiat.com</a></p>
+              <p class="sys-cta"><a class="text-link text-link-out" href="https://swissfiat.com" target="_blank" rel="noopener">Visit swissfiat.com</a><a class="text-link" href="#brief" data-path="banking" data-system="Regulated Swiss Financial Rails &amp; Treasury">Request a banking introduction</a></p>
             </div>
           </details>
           <details class="sys" data-group="banking-fintech">
@@ -614,6 +664,7 @@
               <p>A modular fintech stack for institutions launching financial products on rails they control — core banking, digital-asset exchange and KYC/KYB onboarding.</p>
               <ul><li>Modular core banking</li><li>Digital-asset exchange</li><li>KYC/KYB onboarding</li></ul>
               <p class="sys-stack">HTML · CSS · JS · Modular core</p>
+              <p class="sys-cta"><a class="text-link" href="#brief" data-path="banking" data-system="Modular Core Banking, Exchange &amp; KYC/KYB">Discuss a similar build</a></p>
             </div>
           </details>
           <details class="sys" data-group="data-quant">
@@ -622,6 +673,7 @@
               <p>A compliance-gated prospect intelligence engine that live-verifies hundreds of institutional companies across North America and the UK, with an automated CRM and CSV export.</p>
               <ul><li>Live-verified CRM</li><li>North America &amp; UK</li><li>Compliance gating</li></ul>
               <p class="sys-stack">Cloudflare Workers · D1 · DeepSeek · React</p>
+              <p class="sys-cta"><a class="text-link" href="#brief" data-path="enterprise" data-system="Institutional B2B Prospect Intelligence &amp; CRM">Discuss a similar build</a></p>
             </div>
           </details>
           <details class="sys" data-group="data-quant">
@@ -630,6 +682,7 @@
               <p>An always-evolving quantitative research desk with sealed holdout validation, a tamper-evident forward-audit ledger and a live multi-bot risk engine.</p>
               <ul><li>Multi-bot portfolios</li><li>Forward-audit ledger</li><li>Live risk engine</li></ul>
               <p class="sys-stack">Python · MQL5 · ONNX · SQLite</p>
+              <p class="sys-cta"><a class="text-link" href="#brief" data-path="enterprise" data-system="Autonomous Quantitative Research &amp; Risk Desk">Discuss a similar build</a></p>
             </div>
           </details>
           <details class="sys" data-group="luxury-clubs">
@@ -638,6 +691,7 @@
               <p>PIN-gated member areas, invitation flows and investor syndicate dashboards, built on a serverless edge stack for global availability.</p>
               <ul><li>PIN-entrance gating</li><li>Member area</li><li>Syndicate management</li></ul>
               <p class="sys-stack">Next.js · Drizzle · Cloudflare Workers</p>
+              <p class="sys-cta"><a class="text-link" href="#brief" data-path="enterprise" data-system="Invitation-Only Members Clubs &amp; Investor Syndicates">Discuss a similar build</a></p>
             </div>
           </details>
           <details class="sys" data-group="luxury-clubs">
@@ -646,6 +700,7 @@
               <p>Refined storefronts and editorial hospitality destinations with AI visual-commerce pipelines and 100/100 performance.</p>
               <ul><li>Storefront</li><li>AI visual pipelines</li><li>100/100 performance</li></ul>
               <p class="sys-stack">HTML · CSS · JS · AI imaging</p>
+              <p class="sys-cta"><a class="text-link" href="#brief" data-path="enterprise" data-system="Luxury Retail, AI Visual Commerce &amp; Hospitality">Discuss a similar build</a></p>
             </div>
           </details>
           <details class="sys" data-group="personal-leadership">
@@ -654,6 +709,7 @@
               <p>Precision analytical frameworks for founder decision-making, leadership alignment and co-founder or boardroom dynamics — built privately, never shared.</p>
               <ul><li>Sub-arcsecond engine</li><li>Team composites</li><li>Leadership dynamics</li></ul>
               <p class="sys-stack">Next.js · React 19 · astronomy-engine · SQLite</p>
+              <p class="sys-cta"><a class="text-link" href="#brief" data-path="personal" data-system="Executive Decision &amp; Co-Founder Dynamics">Discuss a similar build</a></p>
             </div>
           </details>
           <details class="sys" data-group="personal-leadership">
@@ -662,6 +718,7 @@
               <p>A calm, encrypted personal AI workspace with a private knowledge library and local voice processing, isolated from Big Tech data harvesting.</p>
               <ul><li>Encrypted memory</li><li>Private library</li><li>Local voice</li></ul>
               <p class="sys-stack">Python · FastAPI · SQLite · Whisper</p>
+              <p class="sys-cta"><a class="text-link" href="#brief" data-path="personal" data-system="Zero-Knowledge Private AI &amp; Local Voice">Discuss a similar build</a></p>
             </div>
           </details>
         </div>
@@ -786,7 +843,7 @@
           </details>
           <details data-reveal>
             <summary>How do payments work?</summary>
-            <p>Direct checkout is launching soon. Until then, reserve priority access with a brief and we will confirm availability and payment details with you directly.</p>
+            <p>Engagements are scoped first and invoiced directly by Tr4nsform APAC PTE. LTD. (Singapore) via bank wire or card — no opaque retainers or forced subscriptions. DIY blueprint access is confirmed directly after your brief.</p>
           </details>
         </div>
       </div>
@@ -800,7 +857,7 @@
           <h2>Tell us where you are. We will come back with a plan.</h2>
           <ol class="steps">
             <li><strong>Send your brief.</strong> It takes about two minutes.</li>
-            <li><strong>Tobias Jenni, co-founder, reads it personally</strong> and replies by email.</li>
+            <li><strong>Tobias Jenni, co-founder, reads it personally</strong> and replies within 24 hours — no sales team, no automated drip.</li>
             <li><strong>We agree on the next step:</strong> blueprint access, a guided session or an executive introduction.</li>
           </ol>
           <p class="brief-direct">Prefer to write directly? <a href="mailto:tobias@tr4nsform.me">tobias@tr4nsform.me</a></p>
@@ -826,30 +883,6 @@
 
           <div class="field-row">
             <div class="field">
-              <label for="f-size">Organization size</label>
-              <select id="f-size" name="size">
-                <option value="">Select</option>
-                <option>Solo / Founder</option>
-                <option>2–10 people</option>
-                <option>11–50 people</option>
-                <option>51–200 people</option>
-                <option>200+ people</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="f-timeline">Timeline</label>
-              <select id="f-timeline" name="timeline">
-                <option value="">Select</option>
-                <option>As soon as possible</option>
-                <option>1–3 months</option>
-                <option>3–6 months</option>
-                <option>6+ months</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="field-row">
-            <div class="field">
               <label for="f-name">Name</label>
               <input id="f-name" name="name" type="text" autocomplete="name" required>
             </div>
@@ -859,34 +892,67 @@
             </div>
           </div>
 
-          <div class="field-row">
-            <div class="field">
-              <label for="f-company">Company <span>optional</span></label>
-              <input id="f-company" name="company" type="text" autocomplete="organization">
-            </div>
-            <div class="field">
-              <label for="f-role">Role <span>optional</span></label>
-              <input id="f-role" name="role" type="text" autocomplete="organization-title">
-            </div>
+          <div class="field">
+            <label for="f-notes">What are you trying to build or solve? <span>optional</span></label>
+            <textarea id="f-notes" name="notes" rows="3" placeholder="e.g. Private AI workspace for a 15-person team, hardened server, or Swiss banking rails"></textarea>
           </div>
 
-          <div class="field">
-            <label for="f-notes">What should we know? <span>optional</span></label>
-            <textarea id="f-notes" name="notes" rows="4"></textarea>
-          </div>
+          <details class="form-more" id="form-more">
+            <summary>Add company, team size &amp; timeline <span>optional</span></summary>
+            <div class="form-more-body">
+              <div class="field-row">
+                <div class="field">
+                  <label for="f-size">Organization size</label>
+                  <select id="f-size" name="size">
+                    <option value="">Select</option>
+                    <option>Solo / Founder</option>
+                    <option>2–10 people</option>
+                    <option>11–50 people</option>
+                    <option>51–200 people</option>
+                    <option>200+ people</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="f-timeline">Timeline</label>
+                  <select id="f-timeline" name="timeline">
+                    <option value="">Select</option>
+                    <option>As soon as possible</option>
+                    <option>1–3 months</option>
+                    <option>3–6 months</option>
+                    <option>6+ months</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="f-company">Company <span>optional</span></label>
+                  <input id="f-company" name="company" type="text" autocomplete="organization">
+                </div>
+                <div class="field">
+                  <label for="f-role">Role <span>optional</span></label>
+                  <input id="f-role" name="role" type="text" autocomplete="organization-title">
+                </div>
+              </div>
+            </div>
+          </details>
 
           <p class="form-error" id="form-error" role="alert" hidden></p>
 
           <div class="form-actions">
-            <button type="submit" class="btn btn-light">Create my brief</button>
-            <p class="form-hint">Opens your email app with the brief filled in, ready to send.</p>
+            <button type="submit" class="btn btn-light">Prepare my brief</button>
+            <p class="form-hint">Choose Gmail, your email app, or one-click copy next — nothing leaves your browser until you send.</p>
           </div>
 
           <div class="brief-result" id="brief-result" hidden>
-            <p class="brief-result-title">Your brief is ready.</p>
-            <p>If your email app did not open, copy the text below and send it to <a href="mailto:tobias@tr4nsform.me">tobias@tr4nsform.me</a>.</p>
+            <p class="brief-result-title">Your brief is ready to send.</p>
+            <p>Send it in one click via Gmail or your email app, or copy it directly to <a href="mailto:tobias@tr4nsform.me">tobias@tr4nsform.me</a>.</p>
+            <div class="brief-result-actions">
+              <a class="btn btn-light btn-sm" id="brief-gmail" href="#" target="_blank" rel="noopener">Open in Gmail</a>
+              <a class="btn btn-outline-light btn-sm" id="brief-mailto" href="#">Open email app</a>
+              <button type="button" class="btn btn-outline-light btn-sm" id="brief-copy">Copy brief</button>
+            </div>
             <pre id="brief-text"></pre>
-            <button type="button" class="btn btn-outline-light btn-sm" id="brief-copy">Copy brief</button>
           </div>
         </form>
       </div>
@@ -903,6 +969,7 @@
       <nav class="footer-col" aria-label="Footer">
         <h2>Site</h2>
         <a href="#build">What we build</a>
+        <a href="#savings">Savings</a>
         <a href="#security">Security</a>
         <a href="#paths">How to start</a>
         <a href="#industries">Industries</a>
@@ -927,6 +994,6 @@
     </div>
   </footer>
 
-  <script src="js/site.js?v=5.0" defer></script>
+  <script src="js/site.js?v=6.0" defer></script>
 </body>
 </html>

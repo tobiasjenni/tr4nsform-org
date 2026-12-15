@@ -16,7 +16,7 @@
     },
     guided: {
       label: "Guided Setup",
-      focus: ["AI Workstation Setup", "Cloud & VPS", "Security Sentinel", "Automated CRM"],
+      focus: ["Sovereign AI Workstation", "Always-On Cloud & VPS", "Private Brain & Sentinel", "AI Growth & CRM"],
     },
     enterprise: {
       label: "Enterprise Transformation",
@@ -236,10 +236,11 @@
     if (stackTimer) { clearInterval(stackTimer); stackTimer = null; }
   }
   stackItems.forEach(function (li, i) {
-    li.addEventListener("mouseenter", function () { pauseStack(); setStackActive(i); });
-    li.addEventListener("mouseleave", startStackCycle);
-    li.addEventListener("focus", function () { pauseStack(); setStackActive(i); });
-    li.addEventListener("blur", startStackCycle);
+    var target = $(".stack-link", li) || li;
+    target.addEventListener("mouseenter", function () { pauseStack(); setStackActive(i); });
+    target.addEventListener("mouseleave", startStackCycle);
+    target.addEventListener("focus", function () { pauseStack(); setStackActive(i); });
+    target.addEventListener("blur", startStackCycle);
   });
   if (stackItems.length) setStackActive(0);
   startStackCycle();
@@ -296,8 +297,50 @@
   });
   if (tabs.length) selectTab(tabs[0], false);
 
+  // v6 — stack links jump to a specific building-block tab
+  $$("[data-select-tab]").forEach(function (link) {
+    link.addEventListener("click", function () {
+      var tab = document.getElementById(link.dataset.selectTab);
+      if (tab && tabs.indexOf(tab) !== -1) selectTab(tab, false);
+    });
+  });
+
+  // v6 — copy blueprint preview from each panel
+  $$(".bp-copy").forEach(function (button) {
+    var panel = button.closest(".panel");
+    var body = panel ? $(".blueprint-body", panel) : null;
+    var resetTimer = null;
+    function markCopied() {
+      button.textContent = "Copied";
+      if (resetTimer) window.clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(function () { button.textContent = "Copy preview"; }, 2000);
+    }
+    button.addEventListener("click", function () {
+      if (!body) return;
+      var text = body.innerText.replace(/\n{3,}/g, "\n\n").trim();
+      var fallback = function () {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { if (document.execCommand("copy")) markCopied(); } catch (e) {}
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(markCopied, fallback);
+      } else {
+        fallback();
+      }
+    });
+  });
+
   // Savings calculator with tweened numbers
   var range = $("#calc-range");
+  var calcCta = $("#calc-cta");
   var money = function (value) { return "$" + Math.round(value).toLocaleString("en-US"); };
   var calcEls = {
     spend: $("#calc-spend"),
@@ -318,6 +361,7 @@
     calcTarget.monthly = monthly;
     calcTarget.annual = monthly * 12;
     calcTarget.after = spend - monthly;
+    if (calcCta) calcCta.textContent = "Capture this " + money(calcTarget.annual) + "/yr saving →";
     var min = Number(range.min) || 0;
     var max = Number(range.max) || 100;
     var pct = max > min ? ((spend - min) / (max - min)) * 100 : 0;
@@ -363,6 +407,42 @@
   setCalcTargets();
   calcKeys.forEach(function (k) { calcState[k] = calcTarget[k]; });
   applyCalc(true);
+
+  if (calcCta) {
+    calcCta.addEventListener("click", function () {
+      var path = calcTarget.spend >= 10000 ? "enterprise" : "guided";
+      var input = $('input[name="path"][value="' + path + '"]', form);
+      if (input) {
+        input.checked = true;
+        renderFocus(path === "enterprise" ? "Custom AI Agents" : "Sovereign AI Workstation");
+      }
+      setAutoContext(
+        "Estimated current AI spend: " + money(calcTarget.spend) + "/mo (~" + money(calcTarget.annual) + "/yr projected routing saving)."
+      );
+    });
+  }
+
+  // v6 — "Start where you are" quick-finder in How to start
+  var finderPills = $$(".finder-pill");
+  var pathCards = $$("[data-path-card]");
+  finderPills.forEach(function (pill) {
+    pill.addEventListener("click", function () {
+      var rec = pill.dataset.recommend;
+      finderPills.forEach(function (item) {
+        var active = item === pill;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-pressed", String(active));
+      });
+      if (rec === "banking") {
+        var banking = $("#banking");
+        if (banking) banking.scrollIntoView({ behavior: motionOn ? "smooth" : "auto", block: "start" });
+        return;
+      }
+      pathCards.forEach(function (card) {
+        card.classList.toggle("is-recommended", card.dataset.pathCard === rec);
+      });
+    });
+  });
 
   // Live-industries filter (with staggered entrance)
   var filters = $$("#work-filters .filter");
@@ -792,6 +872,27 @@
   var result = $("#brief-result");
   var briefText = $("#brief-text");
   var copyButton = $("#brief-copy");
+  var gmailLink = $("#brief-gmail");
+  var mailtoLink = $("#brief-mailto");
+  var notesField = $("#f-notes");
+  var autoContext = "";
+
+  // v6 — auto-context line in Notes (replaces only the previous auto line, keeps manual text)
+  function setAutoContext(line) {
+    if (!notesField) return;
+    var current = notesField.value;
+    if (autoContext && current.indexOf(autoContext) !== -1) {
+      var idx = current.indexOf(autoContext);
+      var start = idx;
+      var end = idx + autoContext.length;
+      if (current.charAt(end) === "\n") end++;
+      else if (start > 0 && current.charAt(start - 1) === "\n") start--;
+      current = current.slice(0, start) + current.slice(end);
+    }
+    autoContext = line || "";
+    if (line) notesField.value = line + (current ? "\n" + current : "");
+    else notesField.value = current;
+  }
 
   function currentPath() {
     var checked = $('input[name="path"]:checked', form);
@@ -830,6 +931,18 @@
       if (!input) return;
       input.checked = true;
       renderFocus(link.dataset.module);
+    });
+  });
+
+  // v6 — industry accordion conversion links preselect path + auto-context note
+  $$("a[data-system]").forEach(function (link) {
+    link.addEventListener("click", function () {
+      var input = $('input[name="path"][value="' + link.dataset.path + '"]', form);
+      if (input) {
+        input.checked = true;
+        renderFocus(link.dataset.module);
+      }
+      setAutoContext("Interested in a system similar to: " + link.dataset.system + ".");
     });
   });
 
@@ -883,10 +996,20 @@
     var brief = buildBrief();
     var company = value("f-company");
     var subject = "Tr4nsform brief: " + PATHS[currentPath()].label + (company ? " (" + company + ")" : "");
+    var encodedSubject = encodeURIComponent(subject);
+    var encodedBody = encodeURIComponent(brief);
+
+    if (gmailLink) {
+      gmailLink.href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(CONFIG.email) +
+        "&su=" + encodedSubject + "&body=" + encodedBody;
+    }
+    if (mailtoLink) {
+      mailtoLink.href = "mailto:" + CONFIG.email + "?subject=" + encodedSubject + "&body=" + encodedBody;
+    }
 
     briefText.textContent = brief;
     result.hidden = false;
-    copyButton.textContent = "Copy brief";
+    if (copyButton) copyButton.textContent = "Copy brief";
 
     if (CONFIG.webhookUrl) {
       fetch(CONFIG.webhookUrl, {
@@ -896,8 +1019,7 @@
       }).catch(function () {});
     }
 
-    window.location.href =
-      "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(brief);
+    result.scrollIntoView({ behavior: motionOn ? "smooth" : "auto", block: "nearest" });
   });
 
   copyButton.addEventListener("click", function () {
