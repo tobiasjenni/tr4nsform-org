@@ -22,8 +22,9 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=3.1">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="assets/img/hero-architecture.webp" type="image/webp">
-  <link rel="stylesheet" href="css/site.css?v=4.0">
+  <link rel="preload" as="image" href="assets/img/hero-bg.webp" type="image/webp">
+  <link rel="preload" as="image" href="assets/img/hero-fg.webp" type="image/webp">
+  <link rel="stylesheet" href="css/site.css?v=5.0">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -113,9 +114,18 @@
           </ol>
         </figure>
 
-        <figure class="editorial-plate hero-plate" data-reveal data-parallax="0.06">
-          <div class="plate-frame"><img src="assets/img/hero-architecture.webp" width="1344" height="756" fetchpriority="high" decoding="async" alt="Five precision-machined architectural strata of anodized aluminum, titanium, silica glass, and forest-emerald crystal resting on warm honed limestone"></div>
-          <figcaption class="plate-caption"><span>Fig. 01</span><span>Five-layer sovereign architecture — workspace, routing, servers, platforms, Swiss rails.</span></figcaption>
+        <figure class="editorial-plate hero-plate" data-reveal>
+          <div class="plate-frame plate-depth" data-depth="hero" data-depth-scroll="16" data-depth-tilt="14" data-water-bg="assets/img/hero-bg.webp" data-water-mask="assets/img/hero-water-mask.webp" data-water-amp="0.0036" data-water-speed="0.72" data-water-glint="0.055">
+            <div class="depth-plane depth-bg-plane">
+              <img class="depth-img" src="assets/img/hero-bg.webp" width="1344" height="756" fetchpriority="high" decoding="async" alt="Minimalist Swiss limestone lakeside pavilion framing snow-dusted Alps and a calm alpine lake at dawn">
+              <canvas class="depth-water" width="1008" height="567" aria-hidden="true"></canvas>
+              <div class="depth-mist depth-mist-hero" aria-hidden="true"></div>
+            </div>
+            <div class="depth-plane depth-fg-plane">
+              <img class="depth-img" src="assets/img/hero-fg.webp" width="1344" height="756" fetchpriority="high" decoding="async" alt="">
+            </div>
+          </div>
+          <figcaption class="plate-caption"><span>Fig. 01</span><span>Sovereign architecture — private AI workspace, routed models, hardened servers, and Swiss financial rails.</span></figcaption>
         </figure>
       </div>
 
@@ -209,7 +219,7 @@
 
           <div class="explorer-panels">
             <div class="panel" role="tabpanel" id="panel-workstation" aria-labelledby="tab-workstation">
-              <figure class="editorial-plate panel-plate"><div class="plate-frame"><img src="assets/img/block-workstation.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Sovereign AI workstation — persistent memory, model routing and connected tools rendered as a machined dark-glass console"></div></figure>
+              <figure class="editorial-plate panel-plate" data-parallax="0.04"><div class="plate-frame"><img src="assets/img/block-workstation.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Swiss architectural concrete and walnut studio desk with a matte obsidian display overlooking mist-veiled alpine ridges"></div></figure>
               <h3>Sovereign AI Workstation</h3>
               <p class="panel-lede">An AI operating system that remembers your business and routes every task to the most cost-effective model. It connects to your email, code, cloud and browser, and asks before it sends anything.</p>
               <dl class="panel-meta">
@@ -247,7 +257,7 @@
             </div>
 
             <div class="panel" role="tabpanel" id="panel-vps" aria-labelledby="tab-vps">
-              <figure class="editorial-plate panel-plate"><div class="plate-frame"><img src="assets/img/block-vps.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Always-on cloud server — a hardened rack of dark metal with emerald status lights in a private data hall"></div></figure>
+              <figure class="editorial-plate panel-plate" data-parallax="0.04"><div class="plate-frame"><img src="assets/img/block-vps.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Private Swiss mountain-vault server hall crafted in honed granite and matte black anodized racks with emerald status lights"></div></figure>
               <h3>Always-On Cloud &amp; VPS</h3>
               <p class="panel-lede">A hardened server that runs your agents, sites and services around the clock. Encrypted backups leave the server every night, and a Telegram bot tells you the moment something needs attention.</p>
               <dl class="panel-meta">
@@ -288,7 +298,7 @@
             </div>
 
             <div class="panel" role="tabpanel" id="panel-sentinel" aria-labelledby="tab-sentinel">
-              <figure class="editorial-plate panel-plate"><div class="plate-frame"><img src="assets/img/block-sentinel.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Private brain and sentinel — an encrypted memory vault watching a laptop perimeter with emerald signal traces"></div></figure>
+              <figure class="editorial-plate panel-plate" data-parallax="0.04"><div class="plate-frame"><img src="assets/img/block-sentinel.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Precision-machined dark anodized aluminum and forest-emerald optical crystal vault monolith resting on warm travertine"></div></figure>
               <h3>Private Brain &amp; Security Sentinel</h3>
               <p class="panel-lede">A security agent that watches your laptop for suspicious USB devices, processes and autostart changes, combined with an encrypted memory vault that stays in sync across your devices.</p>
               <dl class="panel-meta">
@@ -327,7 +337,7 @@
             </div>
 
             <div class="panel" role="tabpanel" id="panel-crm" aria-labelledby="tab-crm">
-              <figure class="editorial-plate panel-plate"><div class="plate-frame"><img src="assets/img/block-crm.webp" width="1280" height="800" loading="lazy" decoding="async" alt="AI growth and CRM — a compliance-gated prospect pipeline flowing into a command dashboard"></div></figure>
+              <figure class="editorial-plate panel-plate" data-parallax="0.04"><div class="plate-frame"><img src="assets/img/block-crm.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Minimalist Jura limestone executive boardroom with a dark smoked-glass console overlooking quiet alpine woods"></div></figure>
               <h3>AI Growth &amp; Automated CRM</h3>
               <p class="panel-lede">A B2B pipeline that researches prospects, checks them against your compliance rules and qualifies them with AI. You approve every outbound message before it leaves.</p>
               <dl class="panel-meta">
@@ -376,8 +386,16 @@
           <h2>Safeguards that ship with every build.</h2>
           <p>An AI system that can act for you has to be safe by design. These rules are part of every blueprint and every engagement, not optional extras.</p>
         </header>
-        <figure class="editorial-plate security-plate" data-reveal data-parallax="0.05">
-          <div class="plate-frame"><img src="assets/img/security-sanctuary.webp" width="1493" height="640" loading="lazy" decoding="async" alt="A hardened private perimeter — encrypted vaults and monitored defenses rendered as a serene, protected sanctuary"></div>
+        <figure class="editorial-plate security-plate" data-reveal>
+          <div class="plate-frame plate-depth" data-depth="security" data-depth-scroll="16" data-depth-tilt="16">
+            <div class="depth-plane depth-bg-plane">
+              <img class="depth-img" src="assets/img/security-bg.webp" width="1493" height="640" loading="lazy" decoding="async" alt="Monolithic sunlit Swiss limestone colonnade and deep forest-emerald architectural glass sanctuary">
+              <div class="depth-light-sweep" aria-hidden="true"></div>
+            </div>
+            <div class="depth-plane depth-fg-plane">
+              <img class="depth-img" src="assets/img/security-fg.webp" width="1493" height="640" loading="lazy" decoding="async" alt="">
+            </div>
+          </div>
           <figcaption class="plate-caption"><span>Fig. 02</span><span>Hardened by design — private perimeter, encrypted vaults, zero vendor exposure.</span></figcaption>
         </figure>
         <ol class="guards" data-stagger>
@@ -669,7 +687,19 @@
         </div>
 
         <aside class="partner" aria-label="Swiss Fiat AG company details" data-reveal>
-          <figure class="partner-plate"><div class="plate-frame"><img src="assets/img/banking-lucerne.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Lake Lucerne and snow-dusted Swiss Alps at calm dawn beside a limestone quayside"></div><figcaption>Lucerne, Switzerland · Independent financial partner</figcaption></figure>
+          <figure class="partner-plate">
+            <div class="plate-frame plate-depth" data-depth="banking" data-depth-scroll="15" data-depth-tilt="14" data-water-bg="assets/img/banking-bg.webp" data-water-mask="assets/img/banking-water-mask.webp" data-water-amp="0.0044" data-water-speed="0.82" data-water-glint="0.072">
+              <div class="depth-plane depth-bg-plane">
+                <img class="depth-img" src="assets/img/banking-bg.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Lake Lucerne and snow-dusted Mount Pilatus at golden dawn seen behind a carved limestone quayside balustrade">
+                <canvas class="depth-water" width="960" height="600" aria-hidden="true"></canvas>
+                <div class="depth-mist depth-mist-lucerne" aria-hidden="true"></div>
+              </div>
+              <div class="depth-plane depth-fg-plane">
+                <img class="depth-img" src="assets/img/banking-fg.webp" width="1280" height="800" loading="lazy" decoding="async" alt="">
+              </div>
+            </div>
+            <figcaption>Lucerne, Switzerland · Independent financial partner</figcaption>
+          </figure>
           <div class="partner-body">
           <p class="partner-kicker">Independent financial partner</p>
           <h3>Swiss Fiat AG</h3>
@@ -696,7 +726,7 @@
         </header>
         <div class="duo" data-stagger>
           <article data-reveal>
-            <figure class="editorial-plate leader-plate"><div class="plate-frame"><img src="assets/img/leader-rave.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Executive decision and team intelligence — a precision analytical framework rendered as a celestial brass instrument"></div></figure>
+            <figure class="editorial-plate leader-plate" data-parallax="0.04"><div class="plate-frame"><img src="assets/img/leader-rave.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Handcrafted Swiss horological brass and obsidian armillary sphere resting on walnut in a quiet architectural study"></div></figure>
             <div class="duo-body">
               <h3>Executive Decision &amp; Team Intelligence</h3>
               <p>Precision analytical frameworks for founder decision-making, leadership alignment, and co-founder or boardroom dynamics — built privately, never shared.</p>
@@ -704,7 +734,17 @@
             </div>
           </article>
           <article data-reveal>
-            <figure class="editorial-plate leader-plate"><div class="plate-frame"><img src="assets/img/leader-sanctuary.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Zero-knowledge private AI companion — a calm encrypted workspace rendered as a quiet private reading room"></div></figure>
+            <figure class="editorial-plate leader-plate">
+              <div class="plate-frame plate-depth" data-depth="sanctuary" data-depth-scroll="14" data-depth-tilt="14">
+                <div class="depth-plane depth-bg-plane">
+                  <img class="depth-img" src="assets/img/leader-sanctuary-bg.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Private oak and limestone alpine reading sanctuary framing a mist-shrouded Swiss spruce forest">
+                  <div class="depth-mist depth-mist-forest" aria-hidden="true"></div>
+                </div>
+                <div class="depth-plane depth-fg-plane">
+                  <img class="depth-img" src="assets/img/leader-sanctuary-fg.webp" width="1280" height="800" loading="lazy" decoding="async" alt="">
+                </div>
+              </div>
+            </figure>
             <div class="duo-body">
               <h3>Zero-Knowledge Private AI Companion</h3>
               <p>A calm, encrypted personal AI workspace with your own private knowledge library and local voice processing, completely isolated from Big Tech data harvesting.</p>
@@ -887,6 +927,6 @@
     </div>
   </footer>
 
-  <script src="js/site.js?v=4.0" defer></script>
+  <script src="js/site.js?v=5.0" defer></script>
 </body>
 </html>

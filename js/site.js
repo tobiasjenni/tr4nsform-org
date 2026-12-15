@@ -477,8 +477,8 @@
       });
     });
 
-    // Gentle 3D micro-tilt on the hero stack + plate
-    [".stack", ".hero-plate"].forEach(function (sel) {
+    // Gentle 3D micro-tilt on the hero stack card
+    [".stack"].forEach(function (sel) {
       var el = $(sel);
       if (!el) return;
       el.addEventListener("pointermove", function (event) {
@@ -486,13 +486,303 @@
         var px = (event.clientX - rect.left) / rect.width - 0.5;
         var py = (event.clientY - rect.top) / rect.height - 0.5;
         el.style.transform =
-          "perspective(1000px) rotateX(" + (-py * 2.2).toFixed(2) + "deg) rotateY(" + (px * 2.2).toFixed(2) + "deg)";
+          "perspective(1000px) rotateX(" + (-py * 2.0).toFixed(2) + "deg) rotateY(" + (px * 2.0).toFixed(2) + "deg)";
       });
       el.addEventListener("pointerleave", function () {
         el.style.transform = "";
       });
     });
   }
+
+  // Multi-layer depth parallax & real-time WebGL living water (v5)
+  (function initLivingPlates() {
+    var plates = $$(".plate-depth");
+    if (!motionOn || !plates.length) return;
+
+    function createWaterRenderer(canvas, bgImg, maskImg, opts) {
+      var gl = null;
+      try {
+        gl = canvas.getContext("webgl", { alpha: true, antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: false })
+          || canvas.getContext("experimental-webgl", { alpha: true, antialias: false, premultipliedAlpha: false });
+      } catch (e) { gl = null; }
+
+      if (gl) {
+        var vsSrc = [
+          "attribute vec2 a_pos;",
+          "varying vec2 v_uv;",
+          "void main() {",
+          "  v_uv = vec2(a_pos.x * 0.5 + 0.5, 0.5 - a_pos.y * 0.5);",
+          "  gl_Position = vec4(a_pos, 0.0, 1.0);",
+          "}"
+        ].join("\n");
+
+        var fsSrc = [
+          "precision mediump float;",
+          "uniform sampler2D u_bg;",
+          "uniform sampler2D u_mask;",
+          "uniform float u_time;",
+          "uniform float u_amp;",
+          "uniform float u_glint;",
+          "varying vec2 v_uv;",
+          "void main() {",
+          "  float m = texture2D(u_mask, v_uv).r;",
+          "  if (m < 0.02) { gl_FragColor = vec4(0.0); return; }",
+          "  float depth = smoothstep(0.36, 0.98, v_uv.y);",
+          "  float py = pow(max(0.002, (v_uv.y - 0.34) / 0.66), 0.62);",
+          "  float t = u_time;",
+          "  float p1 = v_uv.x * 24.0 + py * 48.0 - t * 1.40;",
+          "  float p2 = v_uv.x * -17.0 + py * 78.0 - t * 1.85 + 1.6;",
+          "  float p3 = v_uv.x * 38.0 + py * 116.0 + t * 1.10 + 3.1;",
+          "  float wave = sin(p1) * 0.50 + sin(p2) * 0.32 + cos(p3) * 0.18;",
+          "  float slope = cos(p1) * 0.55 + cos(p2) * 0.45;",
+          "  vec2 offset = vec2(",
+          "    wave * u_amp * (0.45 + 0.90 * depth),",
+          "    slope * u_amp * 0.44 * (0.35 + 0.80 * depth)",
+          "  ) * m;",
+          "  vec2 suv = clamp(v_uv + offset, vec2(0.002), vec2(0.998));",
+          "  float sm = texture2D(u_mask, suv).r;",
+          "  vec2 fuv = clamp(v_uv + offset * sm, vec2(0.002), vec2(0.998));",
+          "  vec3 col = texture2D(u_bg, fuv).rgb;",
+          "  float luma = dot(col, vec3(0.299, 0.587, 0.114));",
+          "  float glint = pow(max(0.0, slope), 3.0) * smoothstep(0.30, 0.82, luma) * u_glint * (0.45 + 0.55 * depth);",
+          "  col += vec3(1.0, 0.96, 0.86) * glint * m;",
+          "  gl_FragColor = vec4(col, smoothstep(0.03, 0.25, m));",
+          "}"
+        ].join("\n");
+
+        function compile(type, src) {
+          var s = gl.createShader(type);
+          gl.shaderSource(s, src);
+          gl.compileShader(s);
+          return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
+        }
+        var vs = compile(gl.VERTEX_SHADER, vsSrc);
+        var fs = compile(gl.FRAGMENT_SHADER, fsSrc);
+        if (vs && fs) {
+          var prog = gl.createProgram();
+          gl.attachShader(prog, vs);
+          gl.attachShader(prog, fs);
+          gl.linkProgram(prog);
+          if (gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+            gl.useProgram(prog);
+            var buf = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+            var loc = gl.getAttribLocation(prog, "a_pos");
+            gl.enableVertexAttribArray(loc);
+            gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+            function makeTex(unit, img) {
+              var tex = gl.createTexture();
+              gl.activeTexture(gl.TEXTURE0 + unit);
+              gl.bindTexture(gl.TEXTURE_2D, tex);
+              gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+              gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+              gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+              gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+              gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+              return tex;
+            }
+            makeTex(0, bgImg);
+            makeTex(1, maskImg);
+            gl.uniform1i(gl.getUniformLocation(prog, "u_bg"), 0);
+            gl.uniform1i(gl.getUniformLocation(prog, "u_mask"), 1);
+            gl.uniform1f(gl.getUniformLocation(prog, "u_amp"), opts.amp);
+            gl.uniform1f(gl.getUniformLocation(prog, "u_glint"), opts.glint);
+            var uTime = gl.getUniformLocation(prog, "u_time");
+            gl.viewport(0, 0, canvas.width, canvas.height);
+            gl.clearColor(0, 0, 0, 0);
+
+            return function renderGL(t) {
+              gl.clear(gl.COLOR_BUFFER_BIT);
+              gl.uniform1f(uTime, t * opts.speed);
+              gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+            };
+          }
+        }
+      }
+
+      // Lightweight 2D Canvas ripple fallback if WebGL is unavailable
+      var ctx = canvas.getContext("2d");
+      if (!ctx) return null;
+      var w = canvas.width;
+      var h = canvas.height;
+      var off = document.createElement("canvas");
+      off.width = w; off.height = h;
+      var octx = off.getContext("2d");
+      octx.drawImage(maskImg, 0, 0, w, h);
+      var mData = octx.getImageData(0, 0, w, h);
+      var md = mData.data;
+      var minY = h, maxY = 0;
+      for (var y = 0; y < h; y++) {
+        for (var x = 0; x < w; x++) {
+          var idx = (y * w + x) * 4;
+          var lum = md[idx];
+          md[idx] = 255; md[idx + 1] = 255; md[idx + 2] = 255; md[idx + 3] = lum;
+          if (lum > 18) { if (y < minY) minY = y; if (y > maxY) maxY = y; }
+        }
+      }
+      octx.putImageData(mData, 0, 0);
+      var buf2d = document.createElement("canvas");
+      buf2d.width = w; buf2d.height = h;
+      var bctx = buf2d.getContext("2d");
+      var scaleX = bgImg.naturalWidth / w;
+      var scaleY = bgImg.naturalHeight / h;
+      return function render2D(t) {
+        var tt = t * opts.speed;
+        bctx.clearRect(0, 0, w, h);
+        for (var row = minY; row <= maxY; row += 2) {
+          var d = (row - minY) / Math.max(1, maxY - minY);
+          var dx = (Math.sin(row * 0.14 - tt * 1.9) * 0.65 + Math.sin(row * 0.27 + tt * 1.3) * 0.35) * (1.2 + 3.2 * d);
+          bctx.drawImage(bgImg, 0, row * scaleY, bgImg.naturalWidth, 2.5 * scaleY, dx, row, w, 2.5);
+        }
+        bctx.globalCompositeOperation = "destination-in";
+        bctx.drawImage(off, 0, 0);
+        bctx.globalCompositeOperation = "source-over";
+        ctx.clearRect(0, 0, w, h);
+        ctx.drawImage(buf2d, 0, 0);
+      };
+    }
+
+    var scenes = plates.map(function (el, idx) {
+      var bgPlane = $(".depth-bg-plane", el);
+      var fgPlane = $(".depth-fg-plane", el);
+      var waterCanvas = $(".depth-water", el);
+      var scene = {
+        el: el,
+        bgPlane: bgPlane,
+        fgPlane: fgPlane,
+        scrollAmp: parseFloat(el.getAttribute("data-depth-scroll")) || 14,
+        tiltAmp: parseFloat(el.getAttribute("data-depth-tilt")) || 12,
+        phase: idx * 1.9,
+        visible: false,
+        tx: 0, ty: 0,
+        cx: 0, cy: 0,
+        waterCanvas: waterCanvas,
+        waterLoaded: false,
+        renderWater: null,
+        waterBgUrl: el.getAttribute("data-water-bg"),
+        waterMaskUrl: el.getAttribute("data-water-mask"),
+        waterOpts: {
+          amp: parseFloat(el.getAttribute("data-water-amp")) || 0.0038,
+          speed: parseFloat(el.getAttribute("data-water-speed")) || 0.78,
+          glint: parseFloat(el.getAttribute("data-water-glint")) || 0.06,
+        },
+      };
+
+      if (finePointer) {
+        el.addEventListener("pointermove", function (event) {
+          var rect = el.getBoundingClientRect();
+          scene.tx = ((event.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2;
+          scene.ty = ((event.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2;
+        }, { passive: true });
+        el.addEventListener("pointerleave", function () {
+          scene.tx = 0;
+          scene.ty = 0;
+        });
+      }
+      return scene;
+    });
+
+    function loadWater(scene) {
+      if (!scene.waterCanvas || !scene.waterBgUrl || !scene.waterMaskUrl || scene.waterLoaded) return;
+      scene.waterLoaded = true;
+      var bgImg = new Image();
+      var maskImg = new Image();
+      var loaded = 0;
+      function ready() {
+        loaded++;
+        if (loaded < 2) return;
+        scene.renderWater = createWaterRenderer(scene.waterCanvas, bgImg, maskImg, scene.waterOpts);
+        if (scene.renderWater) {
+          scene.renderWater(0);
+          scene.waterCanvas.classList.add("is-live");
+        }
+      }
+      bgImg.decoding = "async";
+      maskImg.decoding = "async";
+      bgImg.onload = ready;
+      maskImg.onload = ready;
+      bgImg.src = scene.waterBgUrl;
+      maskImg.src = scene.waterMaskUrl;
+    }
+
+    var activeCount = 0;
+    var rafId = null;
+
+    function tick(ts) {
+      rafId = null;
+      if (document.hidden || activeCount === 0) return;
+      var t = ts * 0.001;
+      var vh = window.innerHeight || 800;
+
+      for (var i = 0; i < scenes.length; i++) {
+        var s = scenes[i];
+        if (!s.visible) continue;
+
+        // Smooth inertial pointer tracking
+        s.cx += (s.tx - s.cx) * 0.085;
+        s.cy += (s.ty - s.cy) * 0.085;
+
+        var rect = s.el.getBoundingClientRect();
+        var progress = Math.max(-1, Math.min(1, (rect.top + rect.height * 0.5 - vh * 0.5) / (vh * 0.65)));
+        var maxX = Math.min(20, rect.width * 0.022);
+        var maxY = Math.min(20, rect.height * 0.022);
+
+        // Gentle continuous Swiss breath so foreground/background depth lives even at rest
+        var breathX = Math.sin(t * 0.42 + s.phase) * 2.4;
+        var breathY = Math.cos(t * 0.34 + s.phase) * 1.4;
+
+        var bgX = Math.max(-maxX, Math.min(maxX, -s.cx * s.tiltAmp * 0.48 - breathX * 0.45));
+        var bgY = Math.max(-maxY, Math.min(maxY, -progress * s.scrollAmp * 0.42 - s.cy * s.tiltAmp * 0.38 - breathY * 0.4));
+        var fgX = Math.max(-maxX, Math.min(maxX, s.cx * s.tiltAmp * 0.62 + breathX * 0.55));
+        var fgY = Math.max(-maxY, Math.min(maxY, progress * s.scrollAmp * 0.58 + s.cy * s.tiltAmp * 0.48 + breathY * 0.55));
+
+        if (s.bgPlane) {
+          s.bgPlane.style.setProperty("--bg-x", bgX.toFixed(2) + "px");
+          s.bgPlane.style.setProperty("--bg-y", bgY.toFixed(2) + "px");
+        }
+        if (s.fgPlane) {
+          s.fgPlane.style.setProperty("--fg-x", fgX.toFixed(2) + "px");
+          s.fgPlane.style.setProperty("--fg-y", fgY.toFixed(2) + "px");
+        }
+        if (s.renderWater) {
+          s.renderWater(t);
+        }
+      }
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    function ensureLoop() {
+      if (!rafId && activeCount > 0 && !document.hidden) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    }
+
+    var depthIO = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          var s = scenes.find(function (item) { return item.el === entry.target; });
+          if (!s) return;
+          if (entry.isIntersecting && !s.visible) {
+            s.visible = true;
+            activeCount++;
+            loadWater(s);
+          } else if (!entry.isIntersecting && s.visible) {
+            s.visible = false;
+            activeCount = Math.max(0, activeCount - 1);
+          }
+        });
+        ensureLoop();
+      },
+      { rootMargin: "220px 0px 220px 0px", threshold: 0.01 }
+    );
+
+    scenes.forEach(function (s) { depthIO.observe(s.el); });
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) ensureLoop();
+    });
+  })();
 
   // Brief form
   var form = $("#brief-form");
