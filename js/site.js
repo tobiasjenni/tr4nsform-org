@@ -216,7 +216,7 @@
     counters.forEach(function (c) { counterIO.observe(c); });
   }
 
-  // Live 5-layer stack signal
+  // Live 4-layer stack signal
   var stackItems = $$(".stack-list li");
   var stackActive = 0;
   var stackTimer = null;

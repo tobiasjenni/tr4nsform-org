@@ -1,6 +1,6 @@
 # Tr4nsform
 
-Website for [tr4nsform.org](https://tr4nsform.org): private AI systems, software engineering and infrastructure.
+Website for [tr4nsform.org](https://tr4nsform.org): organisation transformation through private AI systems, software engineering and infrastructure. (`tr4nsform.me` is the separate longevity and body-optimisation site.)
 
 A single-page pitch on one calm, light surface. No animations, no framework, no build step.
 
@@ -24,7 +24,7 @@ assets/           favicon, touch icon, social preview image, self-hosted fonts
 
 | Section | Purpose |
 |---|---|
-| Hero | The offer in one sentence, the five layers a client ends up owning, four proof numbers |
+| Hero | The offer in one sentence, the four layers a client ends up owning, four proof numbers |
 | Why Tr4nsform | The usual approach compared with ours |
 | What we build | Four building blocks, each with scope, setup time and a blueprint preview |
 | Security | Six safeguards that are part of every build |
